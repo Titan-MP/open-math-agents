@@ -1,0 +1,9 @@
+import AstraCongruence
+import AstraCongruenceOdd
+
+#print axioms Core3139AstraCongruence.height_two_seed_prime
+#print axioms Core3139AstraCongruence.height_two_seed_residues
+#print axioms Core3139AstraCongruence.height_two_original_sieve
+#print axioms Core3139AstraCongruence.odd_with_seventeen
+#print axioms Core3139AstraCongruence.odd_without_thirty_one_original
+#print axioms Core3139AstraCongruence.odd_forced_pair_original
