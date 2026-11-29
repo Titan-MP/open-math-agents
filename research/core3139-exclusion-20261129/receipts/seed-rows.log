@@ -1,0 +1,17 @@
+Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Independent root replay: exit 0
+
+Source SHA-256:
+96db7d77e495abeddae40a40ede4fa355058484fa76ccaf3ab3b004cd6e531df  SeedRows.lean
+2af533f70490a48c2e94797cd860c6ed6ccf20b87c16086ccf77457498791fcd  SeedRowsAudit.lean
+
+Command:
+ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1 lake env lean --root=<source-directory> SeedRowsAudit.lean
+
+Axiom audit:
+'Core3139SeedRows.of_cancelled_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139SeedRows.target_in_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139SeedRows.instantiate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139SeedRows.no_65537_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139SeedRows.no_641_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139SeedRows.excluded_exponent_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
