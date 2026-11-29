@@ -1,0 +1,5 @@
+'Core3139OddNext.cut_17_61_2287' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139OddNext.cut_17_61_3613' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139OddNext.cut_17_103_277' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139OddNext.Astra4.six_of_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139OddNext.Astra4.count_6' depends on axioms: [propext, Quot.sound]

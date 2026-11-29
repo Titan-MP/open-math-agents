@@ -1,0 +1,15 @@
+import Astra4With61Frontier7
+#print axioms Core3139HighClosure.Next.Astra4With61Pack.reject
+#print axioms Core3139HighClosure.Next.Astra4With61Pack.cut
+#print axioms Core3139HighClosure.Next.Astra4With61.exact_after_exclusions
+#print axioms Core3139HighClosure.Next.Astra4With61.forced_after_exclusions
+#print axioms Core3139HighClosure.Next.Astra4Wout61.Pack.reject
+#print axioms Core3139HighClosure.Next.Astra4Wout61.Pack.cut
+#print axioms Core3139HighClosure.Next.Astra4With61PackedQ43x103x127.excluded
+#print axioms Core3139HighClosure.Next.Astra4With61ReservedQ43x71x103.excluded
+#print axioms Core3139HighClosure.Next.Astra4With61Frontier7.excluded43x103x127
+#print axioms Core3139HighClosure.Next.Astra4With61Frontier7.excluded43x71x103
+#print axioms Core3139HighClosure.Next.Astra4With61Frontier7.closed_leaves
+#print axioms Core3139HighClosure.Next.Astra4With61Frontier7.paths_eq
+#print axioms Core3139HighClosure.Next.Astra4With61Frontier7.forced
+#print axioms Core3139HighClosure.Next.Astra4With61Frontier7.exact_reduction

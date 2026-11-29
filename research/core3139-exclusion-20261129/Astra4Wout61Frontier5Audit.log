@@ -1,0 +1,15 @@
+'Core3139HighClosure.Next.Astra4Wout61.Pack.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Next.Astra4Wout61.Pack.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Next.Astra4Wout61.A.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Next.Astra4Wout61.B.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Next.Astra4Wout61.C.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Next.Astra4Wout61.D.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Next.Astra4Wout61.A571.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Next.Astra4Wout61.Frontier5.frontier_eq' depends on axioms: [propext]
+'Core3139HighClosure.Next.Astra4Wout61.Frontier5.exclude_17_67_571' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Core3139HighClosure.Next.Astra4Wout61.Frontier5.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Next.Astra4Wout61.Frontier5.exact_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

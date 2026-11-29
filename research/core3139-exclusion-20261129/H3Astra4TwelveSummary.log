@@ -1,0 +1,16 @@
+H3Astra4Twelve kernel-verified fixed-core height-three checkpoint.
+One new six-prime exclusion: [7,13,47,61,103,13183].
+13 -> 12 remaining six-prime prefixes.
+14 certificate batch modules + 1 exact-frontier module.
+{'point': 82, 'cut': 51, 'reject': 78, 'close': 4}
+manifest_sha256 b8860ec57a06f38936924b188aad4611708de54c87fbf575ace67c04cf7e6a0e  H3Astra4TwelveVerified.sha256
+frontier_source_sha256 88d3eb2b20104634598b0afd5a534ccbc0c53c8ee96f94497eeadee705bea134  H3Astra4Twelve.lean
+audit_sha256 6be4fe44476816ee756f87b8655e039e4098256524bef650a153f4fdd224f82e  H3Astra4TwelveAudit.log
+remaining = [[7, 13, 47, 61, 103, 6143], [7, 13, 47, 61, 103, 8191], [7, 13, 47, 61, 127, 563], [7, 13, 47, 61, 127, 751], [7, 13, 47, 61, 127, 761], [7, 13, 47, 61, 127, 1523], [7, 13, 47, 61, 277, 383], [7, 13, 47, 103, 127, 191], [7, 13, 47, 103, 127, 277], [7, 13, 61, 71, 103, 277], [7, 13, 61, 71, 103, 283], [7, 13, 61, 103, 127, 191]]
+public result axioms:
+'Core3139LeafH3.exclude0_13183' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139LeafH3.Astra4.Twelve.closed_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139LeafH3.Astra4.Twelve.row_iff_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139LeafH3.Astra4.Twelve.remaining_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139LeafH3.Astra4.Twelve.remaining_size' depends on axioms: [propext, Quot.sound]
+'Core3139LeafH3.Astra4.Twelve.remaining_exact' depends on axioms: [propext, Quot.sound]

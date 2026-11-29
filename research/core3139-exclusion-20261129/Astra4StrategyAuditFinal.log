@@ -1,0 +1,52 @@
+Core3139Astra4Strategy.terminal_size {t z : ℕ} (ht : 140 ≤ t) (f : z ∣ t.fermatNumber) (m : z % 3 = 2)
+  (form : ∃ j, z = j * 2 ^ (t + 2) + 1) : 2 ^ 151 ≤ z
+Core3139Astra4Strategy.deletion_150 {a z : ℕ} (ha : 304 ≤ a) (hz : 2 ^ 151 ≤ z) :
+  ↑(numerator 150) / ↑(2 ^ 150) ≤ target a / (1 + 1 / ↑z) ∧ target a / (1 + 1 / ↑z) < 2
+Core3139Astra4Strategy.high_odd_model {a t k : ℕ} {P : Finset ℕ} (ht : 140 ≤ t) (hk : Odd k) (ha : a = 2 ^ t * k)
+  (hp : admissible P) (E : Balance a P) (h31 : 31 ∈ P) :
+  ∃ z,
+    2 ^ 151 ≤ z ∧
+      Core3139Prefix.Model false Core3139LowSeed.Row.odd31.forbidden (target a / (1 + 1 / ↑z))
+        Core3139LowSeed.Row.odd31.state ((P.erase z).erase 31)
+Core3139Astra4Strategy.high_prefix {a t k : ℕ} {P : Finset ℕ} (ht : 140 ≤ t) (hk : Odd k) (ha : a = 2 ^ t * k)
+  (reg : a % 6 ≠ 3) (hp : admissible P) (E : Balance a P) :
+  ∃ p ∈ highPrefixes (decide (61 ∈ P)), Core3139LowFrontier.Prefix (P.erase 31) p
+Core3139Astra4Strategy.finite_R8_of_fixed_heights
+  (low : ∀ (r : Core3139LowSeed.Row), excludes false r.forbidden r.precision r.state)
+  (middle : ∀ t ∈ Finset.Ico 8 140, (exponentsAt t).Finite) :
+  have c := 3 ^ 7 * 139 ^ 2;
+  {a |
+      have b := 2 ^ a * c;
+      have u := ∏ q ∈ b.primeFactors, (1 + q ^ b.factorization q);
+      a % 6 ≠ 3 ∧
+        5 ≤ a ∧
+          ∃ S,
+            4 ≤ S.card ∧
+              S ⊆ Finset.Icc 3 u ∧ (∀ p ∈ S, Nat.Prime p ∧ ¬p ∣ b) ∧ u * ∏ p ∈ S, (1 + p) = 2 * b * ∏ p ∈ S, p}.Finite
+Core3139Astra4Strategy.intermediate_or_high {a t k : ℕ} {P : Finset ℕ} (ht : 8 ≤ t) (hk : Odd k) (ha : a = 2 ^ t * k)
+  (prime : ∀ p ∈ P, Nat.Prime p) (outside : ∀ p ∈ P, p ∉ UnitaryPerfectShiftSieve.spent)
+  (E : (2 ^ a + 1) * 2 ^ 21 * ∏ p ∈ P, (p + 1) = 2 ^ (a + 1) * 1565001 * ∏ p ∈ P, p) : t ∈ intermediateHeights ∨ 140 ≤ t
+Core3139Astra4Strategy.finite_R8_of_68_heights
+  (low : ∀ (r : Core3139LowSeed.Row), excludes false r.forbidden r.precision r.state)
+  (middle : ∀ t ∈ intermediateHeights, (exponentsAt t).Finite) :
+  have c := 3 ^ 7 * 139 ^ 2;
+  {a |
+      have b := 2 ^ a * c;
+      have u := ∏ q ∈ b.primeFactors, (1 + q ^ b.factorization q);
+      a % 6 ≠ 3 ∧
+        5 ≤ a ∧
+          ∃ S,
+            4 ≤ S.card ∧
+              S ⊆ Finset.Icc 3 u ∧ (∀ p ∈ S, Nat.Prime p ∧ ¬p ∣ b) ∧ u * ∏ p ∈ S, (1 + p) = 2 * b * ∏ p ∈ S, p}.Finite
+'FermatShift.exclude_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139Astra4Strategy.terminal_size' depends on axioms: [propext, Quot.sound]
+'Core3139Astra4Strategy.deletion_150' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139Astra4Strategy.high_odd_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139Astra4Strategy.high_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139Astra4Strategy.finite_R8_of_fixed_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139Astra4Strategy.intermediate_length' depends on axioms: [propext, Quot.sound]
+'Core3139Astra4Strategy.intermediate_or_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139Astra4Strategy.intermediate_exact' depends on axioms: [propext, Quot.sound]
+'Core3139Astra4Strategy.empty_middle_of_high_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139Astra4Strategy.prefix_counts' does not depend on any axioms
+'Core3139Astra4Strategy.finite_R8_of_68_heights' depends on axioms: [propext, Classical.choice, Quot.sound]

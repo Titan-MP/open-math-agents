@@ -1,0 +1,70 @@
+Fourth fixed-core frontier checkpoint — 2026-11-29 14:11 UTC run
+
+Scope
+-----
+This checkpoint advances the kernel formalization of the fixed odd powerful
+core 3^7 * 139^2.  It is not a complete proof of the fixed-core finiteness
+target and not a proof of the full Erdős 1052 conjecture.
+
+Independent root replay
+-----------------------
+The root session compiled these six aggregate/audit modules in the pinned Lean
+4.33.1 environment:
+
+  H2Astra4Thirteen.lean
+  OddAstra4Stage6.lean
+  H3Astra4Twelve.lean
+  Astra4Wout61Frontier5.lean
+  Astra4With61Frontier7Audit.lean
+  Astra4StrategyAudit.lean
+
+The root session then compiled Astra4IntegratedReduction.lean independently.
+Its two exported theorems audit to exactly propext, Classical.choice and
+Quot.sound.
+
+Frozen sources
+--------------
+The six component manifests and the aggregate source manifest all passed
+sha256sum --check.  Astra4FinalSourcesVerified.sha256 contains 93 unique Lean
+sources.  Its SHA-256 digest is:
+
+  4225812db463d051e23e33e0bf148b4bb44ffccc4e5f5aff3a9e54ea9a350188
+
+The complete source set has no sorry, admit, native_decide or axiom command.
+
+Verified reductions
+-------------------
+* Height two is exactly equivalent to 13 six-prime paths.  Eight sixth-prime
+  branches were excluded using 906 table nodes and three parent packing cuts.
+* Odd-with-31 is reduced from nine to six sixth-prime paths by three complete
+  exclusions (2,053 checked nodes).
+* Height-three-with-31 is reduced from thirteen to twelve paths by an 82-node
+  exclusion of [7,13,47,61,103,13183].
+* The high row without 61 is exactly refined to five deeper paths; the
+  [17,67,571] child is excluded (679 checked nodes total).
+* The high row with 61 is reduced exactly from nine to seven paths by excluding
+  [43,103,127] and [43,71,103] (412 checked nodes total).
+* Astra4StrategyCombined proves the literal registered R8.H2 finiteness target
+  from the three low rows and finiteness of exponentsAt t at 68 explicit binary
+  heights t in [8,140).  It uses neither unrestricted high interval row as a
+  premise.  This is a reduction, not a closure of those 68 arithmetic sets.
+* Astra4IntegratedReduction replaces the three low-row premises by 31 explicit
+  low-prefix obligations (6 odd, 13 height-two, 12 height-three), leaving those
+  31 obligations plus the 68 fixed-height finiteness obligations.
+
+The component work checks 66 new interface/public declarations.  This brings
+the comparable published interface-entrypoint count from 353 to 419.  The
+height-two audit additionally checks 1,056 exported certificate-node helpers,
+for 1,072 height-two audit lines in total.  All audited declarations use only
+the standard three axioms except the height-two cardinality theorem, which is
+axiom-free.
+
+The five certificate families above contain 4,132 checked nodes in total.
+
+Outstanding boundary
+--------------------
+No low row is yet completely discharged.  The literal R8.H2 theorem follows
+from the 31 explicit low-prefix exclusions plus finiteness at the 68 listed
+binary heights.  The existing exact Python replay of all eight original
+interval rows (11,437,908 nodes) and the 171 finite-exponent checks remain
+separate computer-assisted evidence, not a Lean proof.

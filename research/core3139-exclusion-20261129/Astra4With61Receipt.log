@@ -1,0 +1,9 @@
+High row with 61, 170-bit interval. Verified on 2026-11-29.
+Astra4With61Frontier7Audit.lean and the aggregate compiled with Lean 4.33.1.
+The two certified exclusions account for 412 certificate nodes.
+[43,103,127] has 166 nodes. [43,71,103] has 246 nodes.
+The exact frontier after 7,11,13 consists of seven residual prefixes.
+[17,1663], [17,1951], [17,2287], [17,2683], [17,3613], [17,4447], [43,47].
+The exact_reduction theorem gives both implications. The forced theorem gives the ordered prefix of any original model.
+All 8 sources in Astra4With61Frontier7Verified.sha256 passed SHA-256 and the forbidden-token scan.
+All 14 declarations in the audit used only propext, Classical.choice, Quot.sound or a subset.

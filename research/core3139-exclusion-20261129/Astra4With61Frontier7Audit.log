@@ -1,0 +1,30 @@
+'Core3139HighClosure.Next.Astra4With61Pack.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Next.Astra4With61Pack.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Next.Astra4With61.exact_after_exclusions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Core3139HighClosure.Next.Astra4With61.forced_after_exclusions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Core3139HighClosure.Next.Astra4Wout61.Pack.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Next.Astra4Wout61.Pack.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Next.Astra4With61PackedQ43x103x127.excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Core3139HighClosure.Next.Astra4With61ReservedQ43x71x103.excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Core3139HighClosure.Next.Astra4With61Frontier7.excluded43x103x127' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Core3139HighClosure.Next.Astra4With61Frontier7.excluded43x71x103' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Core3139HighClosure.Next.Astra4With61Frontier7.closed_leaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Core3139HighClosure.Next.Astra4With61Frontier7.paths_eq' depends on axioms: [propext, Quot.sound]
+'Core3139HighClosure.Next.Astra4With61Frontier7.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Next.Astra4With61Frontier7.exact_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

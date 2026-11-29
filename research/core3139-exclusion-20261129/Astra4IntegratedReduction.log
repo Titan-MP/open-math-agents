@@ -1,0 +1,4 @@
+'Core3139Astra4Integrated.low_of_frontiers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139Astra4Integrated.finite_R8_of_frontiers_and_68_heights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
