@@ -1,0 +1,9 @@
+# High-row reductions receipt
+
+Date: 2026-11-29
+Lean: 4.33.1
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+Independent root replay: exit 0
+Permitted axioms only: propext, Classical.choice, Quot.sound
+
+15 audited entrypoints. Both high interval models force 7,11,13; 13 is mandatory in every original support for a >= 71. High rows with 31 and binary height >= 150 transfer to the odd31 exclusion. The residual balance gives a >= 20 and excludes binary height 5. Both full high rows remain open. AstraHighChoice exited 137 and is excluded.
