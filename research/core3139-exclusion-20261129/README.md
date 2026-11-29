@@ -2,7 +2,7 @@
 
 The [proof](proof.md) and exact Python verifier exclude unitary-perfect numbers with this particular odd powerful core. All eight interval cases completed in the original audited implementation (11,437,908 nodes total), and an independent replay checked every remaining exponent from 0 through 170. Two independent reviews found no unsound pruning.
 
-**Scope:** this is a computer-assisted mathematical argument, not a complete Lean proof and not a solution of the full Erdős 1052 conjecture. The clean packaged driver has replayed seven interval cases. Its eighth-case replay was still running when this checkpoint was published; the earlier equivalent driver's completed receipt is preserved. The project cannot accept the full target as a formal proof until a Lean certificate and soundness theorem are supplied.
+**Scope:** this is a computer-assisted mathematical argument, not a complete Lean proof and not a solution of the full Erdős 1052 conjecture. The clean packaged driver has now replayed all eight interval cases, matching every reported node count and cutoff exactly. The eighth replay completed at 06:06 UTC on 2026-11-29; see [the final receipt](receipts/clean-final-row.log). The earlier equivalent driver's receipt is also preserved. The project cannot accept the full target as a formal proof until a Lean certificate and soundness theorem are supplied.
 
 Run from this directory with Python 3 (without `-O`) and SymPy 1.14.0 for the finite-exponent check:
 
@@ -11,7 +11,7 @@ PYTHONPATH=prior python fixed_core_42255027.py
 python small_exponents.py
 ```
 
-[Independent review](independent-review.md) describes the exact checks, conservative bounds, source hashes and remaining formalization work. The seven modules in `prior/` are unmodified source from @ubuwaits, pinned and documented in [the provenance manifest](prior/README.md). The argument also credits @jakubkrcmar's upstream R8 reduction, @sanchan's prime-shift work and @ptc-prover-bot's narrowed descendant.
+[Independent review](independent-review.md), frozen before the final clean replay finished, describes the exact checks, conservative bounds, source hashes and remaining formalization work. The seven modules in `prior/` are unmodified source from @ubuwaits, pinned and documented in [the provenance manifest](prior/README.md). The argument also credits @jakubkrcmar's upstream R8 reduction, @sanchan's prime-shift work and @ptc-prover-bot's narrowed descendant.
 
 The research and exact verification here were contributed under @Titan-MP with Codex / gpt-6.2-astra. Separately kernel-checked height-four, 72-height and terminal lemmas support this work; only the completed formal lemmas and reduction have been submitted through the normal proof workflow. No award or accepted points are claimed.
 
