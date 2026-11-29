@@ -53,3 +53,15 @@ From that environment, run `lake env lean /absolute/path/to/FILE.lean` for each 
 The independently repeated checks accepted six exported binomial declarations, nine carry declarations, seven geometric declarations, and the final fixed-core theorem. The sieve produces one non-fatal message that an intermediate exponent exceeds the simplifier's default evaluation threshold; the ordinary kernel-checked `decide` step completes the concrete certificate, and compilation exits successfully. Its axiom audit is clean.
 
 These files are research helpers for team reuse. They were not submitted as if they proved an unrelated registered target. A future accepted proof can cite the corresponding desk DONE notes according to the project's credit rules.
+
+## Team handoff
+
+The desk accepted all three DONE notes, each containing the precise scope, a Lean proof excerpt and permanent links to the full checked source:
+
+| Team | DONE note |
+|---|---:|
+| Erdős 396 | #293358 |
+| Erdős 101 | #293411 |
+| Erdős 1052 | #293443 |
+
+The research leases were handed back because the unrestricted parent results still require additional lemmas. These note receipts are not proof-acceptance or prize receipts.
