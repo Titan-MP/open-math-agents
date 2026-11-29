@@ -73,6 +73,17 @@ lake env lean -o TernaryObstruction.olean TernaryObstruction.lean
 lake env lean -o SuffixBound.olean SuffixBound.lean
 lake env lean -o SupportChoices.olean SupportChoices.lean
 lake env lean ExponentCoverRows.lean
+
+# Current refinement audits compile their dependency chains:
+lake env lean AstraLowAudit.lean
+lake env lean AstraNo31Audit.lean
+lake env lean AstraSuffixPackingAudit.lean
+lake env lean AstraCongruenceAudit.lean
+lake env lean AstraBridgeAudit.lean
+lake env lean AstraHighTransferAudit.lean
+lake env lean AstraHighFactorsAudit.lean
+lake env lean AstraHighThirteenAudit.lean
+lake env lean AstraHighSmallAudit.lean
 ```
 
 The outstanding full-proof work remains the six fields of `RemainingRows`, now narrowed to 21 low-row leaves, five without-31 frontier states and two reduced high rows, each with the compulsory 139-donor condition. The packing callback and congruence sieves materially shrink these searches, but no entire `RemainingRows` field has yet been discharged. Once all six executable certificates are kernel-checked, `finite_original_R8` gives the exact registered R8.H2 statement. This conditional bridge is not itself a solution until all six fields are supplied. [The measured kernel feasibility report](kernel-feasibility.md) includes a checked proper-factor alternative to repeated Fermat screens; it does not claim a complete certificate fits the project's limits.
