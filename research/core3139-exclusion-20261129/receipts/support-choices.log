@@ -1,0 +1,12 @@
+# Support-choice audit receipt
+
+Date: 2026-11-29
+Lean: 4.33.1
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+Root replay exit code: 0
+
+SHA-256:
+- SupportChoices.lean: e83af4f2da265c0b865070e81cce59fc9034fb01dade90c669c38f955852e11a
+- SupportChoicesAudit.lean: fdaf81b5a6ae05ffd6cc68e9bf747b54f7a87f4459a6b3331129b21a9475772f
+
+Four audited declarations; each depends only on `propext`, `Classical.choice`, `Quot.sound`.
