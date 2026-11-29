@@ -1,0 +1,11 @@
+# Low-row frontier receipt
+
+Date: 2026-11-29
+Lean: 4.33.1
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+Independent root replay: exit 0
+Permitted axioms only: propext, Classical.choice, Quot.sound
+
+10 audited entrypoints. The three low rows are equivalent to 21 explicit five-prime leaf exclusions: 8 odd-with-31, 5 height-two, 8 height-three-with-31. All 21 leaves remain open. A four-leaf follow-up exited 137 and is excluded.
+
+Audit log SHA-256: 80ac476dea50e2197e9386038f228d66c9d9f47413594210cc53eed2c5725873
