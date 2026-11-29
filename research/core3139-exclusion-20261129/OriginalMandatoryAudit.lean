@@ -1,0 +1,5 @@
+import OriginalMandatoryFactors
+
+#print axioms Core3139OriginalMandatory.residual_subset_of_original
+#print axioms Core3139OriginalMandatory.seven_mem_original
+#print axioms Core3139OriginalMandatory.eleven_mem_original
