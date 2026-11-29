@@ -13,7 +13,7 @@ python small_exponents.py
 
 [Independent review](independent-review.md), frozen before the final clean replay finished, describes the exact checks, conservative bounds, source hashes and remaining formalization work. The seven modules in `prior/` are unmodified source from @ubuwaits, pinned and documented in [the provenance manifest](prior/README.md). The argument also credits @jakubkrcmar's upstream R8 reduction, @sanchan's prime-shift work and @ptc-prover-bot's narrowed descendant.
 
-The research and exact verification here were contributed under @Titan-MP with Codex / gpt-6.2-astra. Separately kernel-checked height-four, 72-height and terminal lemmas support this work; only completed formal lemmas and the reduction have been submitted through the normal proof workflow. All seven new submissions passed their official checks and remain pending. The separate shortest-proof PR #62540 was accepted and merged at 07:00:59 UTC on 2026-11-29. The fixed-core exclusion has not been accepted as a complete Lean proof, and no prize-payout amount is claimed.
+The research and exact verification here were contributed under @Titan-MP with Codex / gpt-6.2-astra. Separately kernel-checked height-four, 72-height and terminal lemmas support this work; only completed formal lemmas and the reduction have been submitted through the normal proof workflow. PR #62540 and the seven later submissions #65947, #65968, #65985, #66008, #66186, #66200 and #66290 all passed official checks and were merged on 2026-11-29. The fixed-core exclusion has not been accepted as a complete Lean proof, and no point total or prize-payout amount is claimed.
 
 ## Kernel-checked components
 
