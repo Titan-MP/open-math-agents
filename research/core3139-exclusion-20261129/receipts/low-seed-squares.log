@@ -1,0 +1,12 @@
+# Square-demand audit receipt
+
+Date: 2026-11-29
+Lean: 4.33.1
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+Root replay exit code: 0
+
+SHA-256:
+- LowSeedSquares.lean: 6893bb1f8fb160a856f90eef551c77778aa93354b82a80de5b5a0a2c3b5b786e
+- LowSeedSquaresAudit.lean: 2939311395277bb6d4894fd74e831f2f1501e2567c5cd59780a8166ca2cb5924
+
+Audited public exclusions: `excluded_progressions`, `excluded_seed_multiples`. Both depend only on `propext`, `Classical.choice`, `Quot.sound`.
