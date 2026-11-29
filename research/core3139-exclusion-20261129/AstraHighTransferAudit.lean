@@ -1,0 +1,6 @@
+import AstraHighTransfer
+
+#print axioms Core3139HighTransfer.deletion_interval
+#print axioms Core3139HighTransfer.terminal_model
+#print axioms Core3139HighTransfer.odd31_model
+#print axioms Core3139HighTransfer.exclude_large_height
