@@ -1,0 +1,9 @@
+# Packing callback receipt
+
+Date: 2026-11-29
+Lean: 4.33.1
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+Independent root replay: exit 0
+Permitted axioms only: propext, Classical.choice, Quot.sound
+
+6 audited entrypoints. On the exact no-7 benchmark at precision 4, path depth 2 and window multiplier 12, packing fuel 0 returns false, fuel 3 returns true, and the public checker closes at depth 1. No full RemainingRows field is claimed.
