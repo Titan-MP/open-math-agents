@@ -1,0 +1,7 @@
+import ExponentCoverRows
+
+#print axioms Core3139ExponentCover.residual_of_original
+#print axioms Core3139ExponentCover.forbidden_heights
+#print axioms Core3139ExponentCover.bound_of_balance
+#print axioms Core3139ExponentCover.bound_of_original
+#print axioms Core3139ExponentCover.finite_original_R8
