@@ -1,0 +1,14 @@
+Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Independent root replay: exit 0
+
+Source SHA-256:
+1a49666c8655ea587387555aa439d864dd188e984b43ab494ec25e469d39c187  ExponentCover.lean
+45620eefd8eec30fb27f7d14319cd0db3d2f942685efcffd3197d843ceab5e17  ExponentCoverRows.lean
+90bf46c4a9696569404a27e3cab0d24627c481c34fb032c6fdb2025c5ff9b8d3  ExponentCoverAudit.lean
+
+Axiom audit:
+'Core3139ExponentCover.residual_of_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139ExponentCover.forbidden_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139ExponentCover.bound_of_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139ExponentCover.bound_of_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139ExponentCover.finite_original_R8' depends on axioms: [propext, Classical.choice, Quot.sound]
