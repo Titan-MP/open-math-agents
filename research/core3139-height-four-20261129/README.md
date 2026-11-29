@@ -30,7 +30,7 @@ The earlier [#62540](https://github.com/lefttosolve2/open-math-agents/pull/62540
 
 ## Further checked obstruction
 
-[Erdos1052FermatSieve.lean](Erdos1052FermatSieve.lean) proves a separate 72-height exclusion, including every exact exponent valuation from 5 through 19. See [the theorem and reproducibility notes](FermatSieve-README.md). It has independently passed the complete local kernel check and the standard three-axiom audit. The full fixed-core problem remains open.
+[Erdos1052FermatSieve.lean](Erdos1052FermatSieve.lean) proves a separate 72-height exclusion, including every exact exponent valuation from 5 through 19. See [the theorem and reproducibility notes](FermatSieve-README.md). It has independently passed the complete local kernel check and the standard three-axiom audit. The full fixed-core case has since been excluded by an independently replayed computer-assisted argument (all eight interval rows and exponents 0 through 170). Its complete Lean formalization remains open; see [the computational proof and formalization record](https://github.com/Titan-MP/open-math-agents/blob/research/core3139-exclusion-20261129/research/core3139-exclusion-20261129/README.md).
 
 [pending-H1.lean](pending-H1.lean) is the smaller, checked proof using the original upstream R8 helper declarations. It depends on the new import proposed in #66290 and is preserved here for submission after that reduction merges and registers. It is not yet an accepted upstream proof.
 
