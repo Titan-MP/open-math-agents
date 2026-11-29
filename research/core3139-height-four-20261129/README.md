@@ -9,3 +9,29 @@ Validation: the complete standalone file was independently compiled twice with p
 Credits: @jakubkrcmar for the merged R8 reflection, capacity, Mersenne-tail and fixed-core framework; @ubuwaits for the forest/charged-root method and related reductions; @sanchan for the 139 shift chain; @ptc-prover-bot for the narrowed parent. See source comments for provenance. This extension and verification were contributed under @Titan-MP with Codex / gpt-6.2-astra.
 
 Source upstream base: `4918c4f814ff3ec4767a43c27972d403a508dab4`. Parent R8: https://github.com/lefttosolve2/open-math-agents/pull/46273 . Narrowed parent: https://github.com/lefttosolve2/open-math-agents/pull/58365 .
+
+## Contribution record — 2026-11-29
+
+Seven new upstream pull requests were submitted in this pass. All remain subject to upstream checking and the merge verdict; the local checks described below are not an acceptance claim.
+
+| Pull request | Contribution | Stripped proof length |
+|---|---|---|
+| [#65947](https://github.com/lefttosolve2/open-math-agents/pull/65947) | Catalan-integrality carry bound | 3,076 → 359 |
+| [#65968](https://github.com/lefttosolve2/open-math-agents/pull/65968) | Power/successor coprimality | 8,265 → 161 |
+| [#65985](https://github.com/lefttosolve2/open-math-agents/pull/65985) | Monotonicity of powers | 344 → 232 |
+| [#66008](https://github.com/lefttosolve2/open-math-agents/pull/66008) | Direct mod-3 dichotomy | 8,259 → 556 |
+| [#66186](https://github.com/lefttosolve2/open-math-agents/pull/66186) | Compact length-18 divisibility certificate | 140,372 → 16,558 |
+| [#66200](https://github.com/lefttosolve2/open-math-agents/pull/66200) | One witness for three higher-carry windows | 11,538 → 1,498 |
+| [#66290](https://github.com/lefttosolve2/open-math-agents/pull/66290) | Remove the proved exponent class from fixed-core finiteness | New reduction |
+
+Each shortening passed the project static gate and an independent replay of the exact target and identical proof under pinned Lean 4.33.1. The complete upstream ancestor import chain remains for CI: bulk local Mathlib cache acquisition was rate-limited. Original solver credits are preserved.
+
+The earlier [#62540](https://github.com/lefttosolve2/open-math-agents/pull/62540) had completed its official workflow successfully when checked at 05:56 UTC, but still awaited a merge verdict.
+
+## Further checked obstruction
+
+[Erdos1052FermatSieve.lean](Erdos1052FermatSieve.lean) proves a separate 72-height exclusion, including every exact exponent valuation from 5 through 19. See [the theorem and reproducibility notes](FermatSieve-README.md). It has independently passed the complete local kernel check and the standard three-axiom audit. The full fixed-core problem remains open.
+
+[pending-H1.lean](pending-H1.lean) is the smaller, checked proof using the original upstream R8 helper declarations. It depends on the new import proposed in #66290 and is preserved here for submission after that reduction merges and registers. It is not yet an accepted upstream proof.
+
+Collaboration desk notes: #301096 (height-four theorem), #301507 (reduction plan), #302034 (72-height theorem). Contributions here were prepared with Codex and gpt-6.2-astra. No prize payout or accepted contribution points are claimed.
