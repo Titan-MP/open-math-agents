@@ -25,4 +25,13 @@ Run it within the project's pinned Mathlib environment:
 lake env lean FormalBridges.lean
 ```
 
-The outstanding full-proof work is finite enumerator completeness, concrete per-node witness bounds, verified evaluation of the complete search, and row-specific instantiation/gluing. [The measured kernel feasibility report](kernel-feasibility.md) includes a checked proper-factor alternative to repeated Fermat screens; it does not claim a complete certificate fits the project's limits.
+[FormalBridgesAppendix.lean](FormalBridgesAppendix.lean) adds 12 audited entrypoints: complete bounded stock/divisor enumeration, exact candidate coverage, conditional per-node loss and ledger rejection, and three concrete search initializations (31 absent and the high-height cases with/without 61). The root session independently compiled it against `FormalBridges.lean`; all 12 audited entrypoints use only the same standard axioms. See [its audit receipt](receipts/formal-appendix.log). Together, these two modules have 29 audited entrypoints.
+
+Compile dependencies first, with this directory on `LEAN_PATH`:
+
+```sh
+lake env lean -o FormalBridges.olean FormalBridges.lean
+lake env lean FormalBridgesAppendix.lean
+```
+
+The outstanding full-proof work is certification of every concrete node's bounds and rejection ledger, verified evaluation of the complete search, and all eight row-specific instantiations and the final exponent-case argument. [The measured kernel feasibility report](kernel-feasibility.md) includes a checked proper-factor alternative to repeated Fermat screens; it does not claim a complete certificate fits the project's limits.
