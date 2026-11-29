@@ -1,0 +1,12 @@
+# Five-adic seed audit receipt
+
+Date: 2026-11-29
+Lean: 4.33.1
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+Root replay exit code: 0
+
+SHA-256:
+- LowSeedFives.lean: 982b128ab635ae282e2f6f27e4abb6a5dfc3492746998b8b1f2b618cc3d5867f
+- LowSeedFivesAudit.lean: 33b51b7fc5f4593a890484dc17653ba39ce115aa36cc9173df9ccfa93db68f6b
+
+`excluded_fives` depends only on `propext`, `Classical.choice`, `Quot.sound`.
