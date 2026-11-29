@@ -35,7 +35,11 @@ lake env lean FormalBridges.lean
 
 [LowSeedModels.lean](LowSeedModels.lean) derives the exact residual models for the odd-with-31, height-2 and height-3-with-31 rows and packages the implication from any checked search. Its two public entrypoints passed an independent replay; see [the receipt](receipts/low-seed-models.log).
 
-[ExponentCover.lean](ExponentCover.lean) and [ExponentCoverRows.lean](ExponentCoverRows.lean) now supply the missing registered-target glue: they derive the residual balance from the literal original R8 test, rule out heights 1, 6 and 7, cover every exponent class, and prove `finite_original_R8 (done : RemainingRows)`, where `RemainingRows` is exactly the six numerical interval exclusions still missing. Five audited entrypoints passed an independent replay; see [the receipt](receipts/exponent-cover.log). The published fixed-core modules now have **58 audited entrypoints**.
+[ExponentCover.lean](ExponentCover.lean) and [ExponentCoverRows.lean](ExponentCoverRows.lean) now supply the missing registered-target glue: they derive the residual balance from the literal original R8 test, rule out heights 1, 6 and 7, cover every exponent class, and prove `finite_original_R8 (done : RemainingRows)`, where `RemainingRows` is exactly the six numerical interval exclusions still missing. Five audited entrypoints passed an independent replay; see [the receipt](receipts/exponent-cover.log).
+
+[MandatoryFactors.lean](MandatoryFactors.lean) and [OriginalMandatoryFactors.lean](OriginalMandatoryFactors.lean) prove that every admissible residual support contains 7 once `a ≥ 5` and 11 once `a ≥ 16`, and transfer those facts to the literal original R8 support. Eight audited entrypoints passed independent root replays; see the [residual](receipts/mandatory-factors.log) and [original-support](receipts/original-mandatory-factors.log) receipts.
+
+[LowSeedThirteen.lean](LowSeedThirteen.lean) kernel-evaluates two additional recursive exclusions and proves that 13 is mandatory in the height-2 row for `a ≥ 8` and the height-3-with-31 row for `a ≥ 7`. Its four audited entrypoints use only the standard axioms; see [the receipt](receipts/low-seed-thirteen.log). The published fixed-core modules now have **70 audited entrypoints**.
 
 Compile dependencies first, with this directory on `LEAN_PATH`:
 
@@ -50,7 +54,10 @@ lake env lean -o SmallRows.olean SmallRows.lean
 lake env lean -o SeedRows.olean SeedRows.lean
 lake env lean -o LowSeedModels.olean LowSeedModels.lean
 lake env lean -o ExponentCover.olean ExponentCover.lean
+lake env lean -o MandatoryFactors.olean MandatoryFactors.lean
+lake env lean -o OriginalMandatoryFactors.olean OriginalMandatoryFactors.lean
+lake env lean -o LowSeedThirteen.olean LowSeedThirteen.lean
 lake env lean ExponentCoverRows.lean
 ```
 
-The outstanding full-proof work is now concentrated in the six fields of `RemainingRows`: three low-seed interval exclusions, the without-31 row and the two high terminal rows. Once those executable certificates are kernel-checked, `finite_original_R8` gives the exact registered R8.H2 statement. This conditional bridge is not itself a solution until all six fields are supplied. [The measured kernel feasibility report](kernel-feasibility.md) includes a checked proper-factor alternative to repeated Fermat screens; it does not claim a complete certificate fits the project's limits.
+The outstanding full-proof work is now concentrated in the six fields of `RemainingRows`: three low-seed interval exclusions, the without-31 row and the two high terminal rows. The new mandatory-factor lemmas permit 7 and 11 to be cancelled before the large searches, while two low rows can also cancel 13. Once those executable certificates are kernel-checked, `finite_original_R8` gives the exact registered R8.H2 statement. This conditional bridge is not itself a solution until all six fields are supplied. [The measured kernel feasibility report](kernel-feasibility.md) includes a checked proper-factor alternative to repeated Fermat screens; it does not claim a complete certificate fits the project's limits.
