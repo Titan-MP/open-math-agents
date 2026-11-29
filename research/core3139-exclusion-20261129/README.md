@@ -39,7 +39,11 @@ lake env lean FormalBridges.lean
 
 [MandatoryFactors.lean](MandatoryFactors.lean) and [OriginalMandatoryFactors.lean](OriginalMandatoryFactors.lean) prove that every admissible residual support contains 7 once `a ≥ 5` and 11 once `a ≥ 16`, and transfer those facts to the literal original R8 support. Eight audited entrypoints passed independent root replays; see the [residual](receipts/mandatory-factors.log) and [original-support](receipts/original-mandatory-factors.log) receipts.
 
-[LowSeedThirteen.lean](LowSeedThirteen.lean) kernel-evaluates two additional recursive exclusions and proves that 13 is mandatory in the height-2 row for `a ≥ 8` and the height-3-with-31 row for `a ≥ 7`. Its four audited entrypoints use only the standard axioms; see [the receipt](receipts/low-seed-thirteen.log). The published fixed-core modules now have **70 audited entrypoints**.
+[LowSeedThirteen.lean](LowSeedThirteen.lean) kernel-evaluates two additional recursive exclusions and proves that 13 is mandatory in the height-2 row for `a ≥ 8` and the height-3-with-31 row for `a ≥ 7`. Its four audited entrypoints use only the standard axioms; see [the receipt](receipts/low-seed-thirteen.log).
+
+[LowSeedSquares.lean](LowSeedSquares.lean), [LowSeedFives.lean](LowSeedFives.lean) and [TernaryObstruction.lean](TernaryObstruction.lean) exclude eight infinite exponent progressions by square-demand and ternary-capacity contradictions. The last module also proves general residual-support filters and transfers two exclusions to the literal original test. Nine audited entrypoints passed independent root replays; see the [square](receipts/low-seed-squares.log), [five-adic](receipts/low-seed-fives.log) and [ternary](receipts/ternary-obstruction.log) receipts.
+
+[SuffixBound.lean](SuffixBound.lean) is the first executable sound suffix-loss callback for the recursive checker. A kernel comparison proves that it closes the missing-7 check at depth 5 while the unsharpened checker returns false at that same depth. [SupportChoices.lean](SupportChoices.lean) removes mandatory 7 and 11, then proves every residual support at `a ≥ 16` contains at least two of 13, 17 and 31, and contains 13 or 43. Their eight audited entrypoints passed independent replay; see the [suffix](receipts/suffix-bound.log) and [support-choice](receipts/support-choices.log) receipts. The published fixed-core modules now have **83 audited entrypoints**.
 
 Compile dependencies first, with this directory on `LEAN_PATH`:
 
@@ -57,7 +61,12 @@ lake env lean -o ExponentCover.olean ExponentCover.lean
 lake env lean -o MandatoryFactors.olean MandatoryFactors.lean
 lake env lean -o OriginalMandatoryFactors.olean OriginalMandatoryFactors.lean
 lake env lean -o LowSeedThirteen.olean LowSeedThirteen.lean
+lake env lean -o LowSeedSquares.olean LowSeedSquares.lean
+lake env lean -o LowSeedFives.olean LowSeedFives.lean
+lake env lean -o TernaryObstruction.olean TernaryObstruction.lean
+lake env lean -o SuffixBound.olean SuffixBound.lean
+lake env lean -o SupportChoices.olean SupportChoices.lean
 lake env lean ExponentCoverRows.lean
 ```
 
-The outstanding full-proof work is now concentrated in the six fields of `RemainingRows`: three low-seed interval exclusions, the without-31 row and the two high terminal rows. The new mandatory-factor lemmas permit 7 and 11 to be cancelled before the large searches, while two low rows can also cancel 13. Once those executable certificates are kernel-checked, `finite_original_R8` gives the exact registered R8.H2 statement. This conditional bridge is not itself a solution until all six fields are supplied. [The measured kernel feasibility report](kernel-feasibility.md) includes a checked proper-factor alternative to repeated Fermat screens; it does not claim a complete certificate fits the project's limits.
+The outstanding full-proof work is now concentrated in the six fields of `RemainingRows`: three low-seed interval exclusions, the without-31 row and the two high terminal rows. The new mandatory-factor lemmas permit 7 and 11 to be cancelled before the large searches; omission of 31 forces both 13 and 17, and the verified suffix callback supplies a materially sharper sound cutoff. The new congruence lemmas exclude infinite subfamilies but do not yet discharge any entire `RemainingRows` field. Once all six executable certificates are kernel-checked, `finite_original_R8` gives the exact registered R8.H2 statement. This conditional bridge is not itself a solution until all six fields are supplied. [The measured kernel feasibility report](kernel-feasibility.md) includes a checked proper-factor alternative to repeated Fermat screens; it does not claim a complete certificate fits the project's limits.
