@@ -29,12 +29,18 @@ lake env lean FormalBridges.lean
 
 [Enumerator.lean](Enumerator.lean) verifies the exact quotient/bit-length exponent interval used by the search and proves complete root coverage with the true factorization, donor debit and remaining stock. Both entrypoints passed an independent root-session replay and standard-axiom audit; see [the receipt](receipts/enumerator.log). The three published modules now have **31 audited entrypoints**.
 
+[StockInvariant.lean](StockInvariant.lean), [PrefixBranch.lean](PrefixBranch.lean), [SearchChecker.lean](SearchChecker.lean) and [SmallRows.lean](SmallRows.lean) connect the exact candidate list to a fuel-bounded recursive checker. They prove stock preservation, one-step branch soundness at the integer cutoff, soundness of the recursive Boolean search, and kernel-evaluate two complete numerical rows (height 4 at depth 3 and height 5 at depth 5). Fourteen new declarations passed an independent root replay with standard axioms only; see [the audit](receipts/search-checker.log). The published fixed-core modules now have **45 audited entrypoints**. These two numerical checks certify their stated `Model` initializations; deriving those models from the upstream R8 statement remains separate.
+
 Compile dependencies first, with this directory on `LEAN_PATH`:
 
 ```sh
 lake env lean -o FormalBridges.olean FormalBridges.lean
 lake env lean -o FormalBridgesAppendix.olean FormalBridgesAppendix.lean
-lake env lean Enumerator.lean
+lake env lean -o Enumerator.olean Enumerator.lean
+lake env lean -o StockInvariant.olean StockInvariant.lean
+lake env lean -o PrefixBranch.olean PrefixBranch.lean
+lake env lean -o SearchChecker.olean SearchChecker.lean
+lake env lean SmallRows.lean
 ```
 
-The outstanding full-proof work is certification of every concrete node's bounds and rejection ledger, verified evaluation of the complete search, and all eight row-specific instantiations and the final exponent-case argument. [The measured kernel feasibility report](kernel-feasibility.md) includes a checked proper-factor alternative to repeated Fermat screens; it does not claim a complete certificate fits the project's limits.
+The outstanding full-proof work is kernel evaluation of the remaining six numerical rows, derivation of all eight concrete initial `Model` states from the upstream R8 balance, and the final exponent-case argument. [The measured kernel feasibility report](kernel-feasibility.md) includes a checked proper-factor alternative to repeated Fermat screens; it does not claim a complete certificate fits the project's limits.
