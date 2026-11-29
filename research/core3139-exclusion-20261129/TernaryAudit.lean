@@ -1,0 +1,8 @@
+import TernaryObstruction
+
+#print axioms Core3139Ternary.ternary_budget
+#print axioms Core3139Ternary.no_odd_ternary_donor
+#print axioms Core3139Ternary.no_height_two_ternary_donor
+#print axioms Core3139Ternary.no_odd_53_multiple
+#print axioms Core3139Ternary.no_height_two_61_multiple
+#print axioms Core3139Ternary.original_congruences
