@@ -1,0 +1,13 @@
+import H2NextAstraFour
+
+#print axioms Core3139HeightTwoLeaves.NextDeep.state_at_stem
+#print axioms Core3139HeightTwoLeaves.NextDeep.reduced_cover
+#print axioms Core3139HeightTwoLeaves.NextDeep.forced_suffix
+#print axioms Core3139HeightTwoLeaves.NextDeep.exact_reduction
+#print axioms Core3139HeightTwoLeaves.NextLeft.step
+#print axioms Core3139HeightTwoLeaves.NextRight.step
+#print axioms Core3139HeightTwoLeaves.NextFour.forced_suffix4
+#print axioms Core3139HeightTwoLeaves.NextFour.suffixes_legal
+#print axioms Core3139HeightTwoLeaves.NextFour.model_iff_suffix4
+#print axioms Core3139HeightTwoLeaves.NextFour.leaf_iff_four
+#print axioms Core3139HeightTwoLeaves.NextFour.row_iff_frontier

@@ -1,0 +1,5 @@
+'Core3139HighClosure.Astra47103.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Astra47103.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Astra47103.exclude103' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Astra47103.exclude47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Astra47103.exclusive_least' depends on axioms: [propext, Classical.choice, Quot.sound]

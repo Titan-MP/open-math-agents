@@ -1,0 +1,27 @@
+core3139 second frontier checkpoint — 2026-11-29
+
+Environment
+- Lean 4.33.1
+- Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+- formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+
+Independent integration replay
+- H2NextAstraAudit.lean compiled from the frozen eight-file manifest.
+- H3Astra2Frontier.lean compiled from the frozen ten-file manifest.
+- HighAstra47103Closure.lean compiled from the frozen twenty-one-file manifest.
+- No31Astra4367127.lean, No31Astra43103127Frontier.lean, and No31After4367127.lean compiled from source.
+- OddAfterAstra2.lean compiled from the frozen thirty-eight-file odd manifest.
+- Fifty-two distinct new declarations were audited; every noncomputable theorem used only propext, Classical.choice, Quot.sound. Pure cardinality declarations used a subset of these.
+- All manifest hashes verified. A static scan of all 90 accepted Lean sources found no sorry, admit, native_decide, or axiom declaration.
+
+Verified results
+- Height two: the [7,11,13,43,103] leaf is exactly equivalent to four nine-prime children. Together with the prior 43,47 exclusion, the full row is exactly equivalent to seven remaining obligations.
+- Odd with 31: three more sixth-prime prefixes are excluded; exactly fourteen sixth-prime prefixes remain.
+- Height three: eight more sixth-prime prefixes are excluded; exactly sixteen remain, with an exact row equivalence.
+- Without 31: (43,67,127) is impossible, leaving two support triples. The (43,103,127) triple is reduced to five ordered extensions with preserved donor/divisibility data.
+- High rows: all 474 nodes of the 47→103 certificate check; with the prior 47→127 exclusion this closes the whole 47-first branch. Both original high rows now have the exact disjoint least-prime alternatives 17-first or 43-first.
+
+Boundaries
+- None of the six RemainingRows fields is completely discharged.
+- The exact computer-assisted eight-row calculation remains separate from this Lean checkpoint.
+- No full Erdős 1052 or prize claim is made.

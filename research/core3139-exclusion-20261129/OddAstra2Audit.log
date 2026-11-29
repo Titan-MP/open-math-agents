@@ -1,0 +1,10 @@
+'Core3139OddNext.excludes_17_67_1663' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139OddNext.excludes_17_127_277' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139OddNext.excludes_43_61_103' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139OddNext.six_of_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139OddNext.count_fifteen' depends on axioms: [propext, Quot.sound]
+
+Checked source modules: 38
+Theorem declarations: 1667
+Axiom-audited exported declarations: 5
+No sorry, admit, native_decide or custom axiom declarations in the source manifest.
