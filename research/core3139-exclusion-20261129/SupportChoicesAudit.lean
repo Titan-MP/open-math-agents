@@ -1,0 +1,5 @@
+import SupportChoices
+#print axioms Core3139SupportChoices.pair_model
+#print axioms Core3139SupportChoices.meets_of_check
+#print axioms Core3139SupportChoices.check_pair
+#print axioms Core3139SupportChoices.forced_choices
