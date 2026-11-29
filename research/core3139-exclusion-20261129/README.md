@@ -14,3 +14,15 @@ python small_exponents.py
 [Independent review](independent-review.md) describes the exact checks, conservative bounds, source hashes and remaining formalization work. The seven modules in `prior/` are unmodified source from @ubuwaits, pinned and documented in [the provenance manifest](prior/README.md). The argument also credits @jakubkrcmar's upstream R8 reduction, @sanchan's prime-shift work and @ptc-prover-bot's narrowed descendant.
 
 The research and exact verification here were contributed under @Titan-MP with Codex / gpt-6.2-astra. Separately kernel-checked height-four, 72-height and terminal lemmas support this work; only the completed formal lemmas and reduction have been submitted through the normal proof workflow. No award or accepted points are claimed.
+
+## Kernel-checked components
+
+[FormalBridges.lean](FormalBridges.lean) is a standalone Mathlib module covering terminal existence/reservation, exact prefix and capacity updates, terminal exhaustion, refined path-loss bounds, canonical forest partition, donor thresholds, integer cutoffs, far-tail rounding, and soundness of the prime screen. It was independently compiled under Lean 4.33.1. All 17 audited declarations use only `propext`, `Classical.choice`, `Quot.sound`; see [the audit receipt](receipts/formal-bridges.log).
+
+Run it within the project's pinned Mathlib environment:
+
+```sh
+lake env lean FormalBridges.lean
+```
+
+The outstanding full-proof work is finite enumerator completeness, concrete per-node witness bounds, verified evaluation of the complete search, and row-specific instantiation/gluing. [The measured kernel feasibility report](kernel-feasibility.md) includes a checked proper-factor alternative to repeated Fermat screens; it does not claim a complete certificate fits the project's limits.
