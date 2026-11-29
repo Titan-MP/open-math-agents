@@ -1,0 +1,3 @@
+import LowSeedSquares
+#print axioms Core3139LowSeedSquares.excluded_progressions
+#print axioms Core3139LowSeedSquares.excluded_seed_multiples
