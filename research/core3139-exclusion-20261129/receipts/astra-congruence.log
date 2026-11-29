@@ -1,0 +1,20 @@
+# Astra congruence audit receipt
+
+Date: 2026-11-29
+Lean: 4.33.1
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+Independent root replay exit code: 0
+
+SHA-256:
+- AstraCongruenceBase.lean: e7ae0ccce62acdeaeff466924101b4a553e60aab51a7ef0d20ee0898255ae47a
+- AstraCongruence.lean: b89e3e129c0b759878380666b6def67d10bdebdc1e2964ce1cd4a2089082378f
+- AstraCongruenceOdd.lean: 6f6bc1127bce84afbc992597c31ffa74fbf68dbadababc541aec14dcd91b2e75
+- AstraCongruenceAudit.lean: 7c1dca780e81f347368bae787d4e426a9c7b1fc20fad5c5af846a69f84c0f3db
+
+Six audited theorems. Each depends only on `propext`, `Classical.choice`, and `Quot.sound`.
+
+Results:
+- At a >= 16 and a % 8 = 4, every prime q dividing 2^a+1 is 17 or 1 modulo 48.
+- Thirty-two recorded height-two exponent progressions are excluded from the original Euler test.
+- For odd a >= 16, omission of 31 forces a modulo 30 into {1,5,7,13,19}; the complementary odd classes force both 13 and 31.
+- No entire RemainingRows field is claimed closed.
