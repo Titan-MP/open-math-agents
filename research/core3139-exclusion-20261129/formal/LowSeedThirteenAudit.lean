@@ -1,6 +1,0 @@
-import LowSeedThirteen
-
-#print axioms Core3139LowSeed.height2_without13_checked
-#print axioms Core3139LowSeed.height3_without13_checked
-#print axioms Core3139LowSeed.height2_thirteen
-#print axioms Core3139LowSeed.height3_thirteen
