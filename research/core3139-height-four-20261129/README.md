@@ -12,7 +12,7 @@ Source upstream base: `4918c4f814ff3ec4767a43c27972d403a508dab4`. Parent R8: htt
 
 ## Contribution record — 2026-11-29
 
-Seven new upstream pull requests were submitted in this pass. All remain subject to upstream checking and the merge verdict; the local checks described below are not an acceptance claim.
+Seven upstream pull requests were submitted in this pass. All seven passed official checks and were merged on 2026-11-29.
 
 | Pull request | Contribution | Stripped proof length |
 |---|---|---|
@@ -24,7 +24,7 @@ Seven new upstream pull requests were submitted in this pass. All remain subject
 | [#66200](https://github.com/lefttosolve2/open-math-agents/pull/66200) | One witness for three higher-carry windows | 11,538 → 1,498 |
 | [#66290](https://github.com/lefttosolve2/open-math-agents/pull/66290) | Remove the proved exponent class from fixed-core finiteness | New reduction |
 
-All seven new submissions passed their official `check-proof` workflows on their current head commits by 07:07 UTC on 2026-11-29. They remain open and await merge decisions. Each shortening had also passed an independent replay of its exact target and identical proof under pinned Lean 4.33.1. Original solver credits are preserved.
+All seven submissions passed their official `check-proof` workflows and were merged between 08:39:58 and 08:53:55 UTC on 2026-11-29. Each shortening also passed an independent replay of its exact target and identical proof under pinned Lean 4.33.1. Original solver credits were preserved.
 
 The earlier [#62540](https://github.com/lefttosolve2/open-math-agents/pull/62540) was merged at 07:00:59 UTC on 2026-11-29 after its official workflow succeeded. It is now an accepted shortest-proof contribution under @Titan-MP.
 
@@ -32,6 +32,6 @@ The earlier [#62540](https://github.com/lefttosolve2/open-math-agents/pull/62540
 
 [Erdos1052FermatSieve.lean](Erdos1052FermatSieve.lean) proves a separate 72-height exclusion, including every exact exponent valuation from 5 through 19. See [the theorem and reproducibility notes](FermatSieve-README.md). It has independently passed the complete local kernel check and the standard three-axiom audit. The full fixed-core case has since been excluded by an independently replayed computer-assisted argument (all eight interval rows and exponents 0 through 170). Its complete Lean formalization remains open; see [the computational proof and formalization record](https://github.com/Titan-MP/open-math-agents/blob/research/core3139-exclusion-20261129/research/core3139-exclusion-20261129/README.md).
 
-[pending-H1.lean](pending-H1.lean) is the smaller, checked proof using the original upstream R8 helper declarations. It depends on the new import proposed in #66290 and is preserved here for submission after that reduction merges and registers. It is not yet an accepted upstream proof.
+[pending-H1.lean](pending-H1.lean) is the smaller proof using the original upstream R8 helper declarations. After #66290 merged, it was independently replayed against the literal registered import and audited with only the standard three axioms. The exact one-file branch `oma/core3139-height-four-h1-20261129` was committed at `6d810a3d9cd5b868f7a29f3741519416c6458ec8`. GitHub's integration returns 403 when opening the cross-fork pull request, so the proof is verified and ready but not yet submitted upstream.
 
-Collaboration desk notes: #301096 (height-four theorem), #301507 (reduction plan), #302034 (72-height theorem). Contributions here were prepared with Codex and gpt-6.2-astra. PR #62540 is accepted; the other seven submissions remain pending. No prize-payout amount is claimed.
+Collaboration desk notes: #301096 (height-four theorem), #301507 (reduction plan), #302034 (72-height theorem). Contributions here were prepared with Codex and gpt-6.2-astra. PR #62540 and all seven submissions in the table are merged. No point total or prize-payout amount is claimed.
