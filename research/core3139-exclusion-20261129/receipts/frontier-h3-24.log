@@ -1,0 +1,26 @@
+core3139 height-three frontier receipt — 2026-11-29
+
+Environment
+- Lean 4.33.1
+- Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+- formal-conjectures 9097e2 (protocol-pinned tree)
+
+Independent replay
+- Four exclusion modules, H3NextReduction.lean, and H3NextFrontier.lean compiled from source.
+- Printed theorem axioms are restricted to propext, Classical.choice, Quot.sound.
+- Static scan found no sorry, admit, native_decide, or axiom declarations.
+
+Verified result
+- Four sixth-prime prefixes are excluded: 4943 under prefix 0; 311 and 487 under prefix 3; 383 under prefix 7.
+- frontier_size proves that the residual frontier has 24 distinct length-six prefixes.
+- row_iff_frontier proves exact equivalence between exclusion of the original height-three row and exclusion of all 24 children.
+- The original row remains open.
+
+Source SHA256
+282bd3cff296022fcc64cf9ecf94b10e5adc18012a6049aa8ff4dab072bed33d  H3NextWitness.lean
+9591b7c80731eba704ff1a70daeeb97d6649f7c92190575308ce67279e5e3b84  H3NextP0Q4943.lean
+6aa0752827313ff421a0bd60fe08b2863912c964603515491093a3baf2961432  H3NextP3Q311.lean
+da888aea0a3bc24f5bd065ad193090465474cb9cf40a780aebd2b0c6034a6b28  H3NextP3Q487.lean
+db79985a962ddcde3b4feb04eb4d7a63a2eee2cc066ef0d23be23b59e2bd914f  H3NextP7Q383.lean
+63937335a2b9b8f5c0fc6cf770a9780586b47141cc715e6b8ad92250c8e9d559  H3NextReduction.lean
+5eccb36ec8a77d790d9b7bcc0c2b692660aa1c695c7542c728af2fb9d5f49e82  H3NextFrontier.lean

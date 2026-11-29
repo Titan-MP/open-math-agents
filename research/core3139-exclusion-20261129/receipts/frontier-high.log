@@ -1,0 +1,31 @@
+core3139 high-row frontier receipt — 2026-11-29
+
+Environment
+- Lean 4.33.1
+- Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+- formal-conjectures 9097e2 (protocol-pinned tree)
+
+Independent replay
+- All successful endpoint modules were compiled from source; the principal terminal, row, choice, split, q=127, and tree modules were independently replayed again at integration.
+- Twenty-one printed theorem entries use only propext, Classical.choice, Quot.sound.
+- Static scan found no sorry, admit, native_decide, or axiom declarations.
+
+Verified result
+- The least remaining prime is 17 or 43 when 61 is absent, and 17, 43, or 47 when 31 and 61 are present.
+- The 17 branch has exact small-prime choices, donor lower bounds, a unique terminal 2 mod 3 prime at least 471041, and a checked reserve/stock packing reduction.
+- In the with-61 branch beginning with 47, the next prime is 103 or 127; the 127 child is excluded.
+- The 103 child and all full high rows remain open.
+
+Source SHA256
+0644fe334ace322a6edfb6d900ae59e6af057db73fcc4ecaa6bbc5e1a3f4925e  HighClosureTerminal.lean
+bc99bf56391cf5d3f5b3ceefabbb83cdc8d4376a6dff3816edd11755a16feb48  HighClosureLoss.lean
+632d155df0ad80a7b4c42016f92e2e515058e6c6bc7b97dd2773f1887361a24f  HighClosureFirst.lean
+5da643f1fb755f9dbc0a2e2126b039a4c51e6e48230499c16cf37239b655f46a  HighClosureWithout61.lean
+da730e5993ffa6dfce11aeb9dc542fb99494f451fa7335f2cd9cdd3ae7f84c42  HighClosureWith61.lean
+7cc6c1af618fa1e6b2d4ce29a2f1708b0c20ad30ca539b00edd8d14754196cf0  HighClosureDonors.lean
+b398deb7fa71e8ca6890427028043cac8704454bdd722bcf106c730e517f8886  HighClosureRows.lean
+71dd41b3759f87fbc165d7a4d762a285d3b5d85056d18f87f5b695ca073e33cd  HighClosureChoiceBase.lean
+f223588145221445f0120d286b60aedea3a0b555d42ff42980bb2eb726aaa8db  HighClosureChoice.lean
+e1759215667fc7d2045dc39ba9cefe8d0a6535170a9dcdaf95d82db0d14d767f  HighClosure47Split.lean
+82790c90aa4a5c7ca5e78450d0c4a5348b9783ce56ef36d97e93e9b1a7e3b60e  HighClosure47Q127.lean
+c69aa912504a1b915d205730dd9a6ef9c58778296ec6bdc5cfbeaa2b7b1ab88e  HighClosure47Tree.lean

@@ -1,0 +1,19 @@
+core3139 odd-with-31 frontier receipt — 2026-11-29
+
+Environment
+- Lean 4.33.1
+- Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+- formal-conjectures 9097e2 (protocol-pinned tree)
+
+Independent replay
+- The two final exclusion modules and OddNextFrontier17.lean compiled from source.
+- Printed theorem axioms are restricted to propext, Classical.choice, Quot.sound.
+- Static scan of all 18 manifest-listed sources found no sorry, admit, native_decide, or axiom declarations.
+
+Verified result
+- [7,11,13,17,67,2143] is excluded (149 checked witness nodes).
+- [7,11,13,17,61,4861] is excluded (147 checked witness nodes).
+- six_of_seventeen gives the exact remaining 17-prefix sixth-prime frontier.
+- This reduces the odd-with-31 frontier from 19 to 17; it does not close the row.
+
+The exact source hashes are recorded in odd-next-sources.sha256.

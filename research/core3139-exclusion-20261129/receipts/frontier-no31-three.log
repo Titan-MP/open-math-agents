@@ -1,0 +1,30 @@
+core3139 no-31 frontier receipt — 2026-11-29
+
+Environment
+- Lean 4.33.1
+- Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+- formal-conjectures 9097e2 (protocol-pinned tree)
+
+Independent replay
+- All nine listed source modules compiled from source.
+- Fifteen printed theorem entries use only propext, Classical.choice, Quot.sound.
+- Static scan found no sorry, admit, native_decide, or axiom declarations.
+
+Verified result
+- 47 is absent in the registered no-31 alternative.
+- Five numeric/genuine leaves are excluded.
+- three_triples reduces every registered large-exponent no-31 model to exactly
+  (43,67,103), (43,67,127), or (43,103,127), retaining the original model and donor data.
+- For (43,67,103), the donor satisfies q >= 11953 and 139 divides q+1.
+- The three residual cases remain open.
+
+Source SHA256
+b627821e506806bef6f3bde0ee776990a615522348712a4000d36beb82a7868  No31NextSupports.lean
+0c07c9ad18d5c28e9e0e8f9567ff4e78aa0e5939409040656929435e2df334fa  No31NextDonor103.lean
+fa8864a7d101587b163fc0f3dcded12b7825460a836aa3d6ed9a074e118226bf  No31NextExclude277.lean
+c7b334dde7c2e0e13f38330d719ff00243ca64026f598e69da8d9f61a11a52d0  No31NextReserved.lean
+c04c1e080799ac47f6741d0bca74fff6d9ff37b5004c5eb9d4ebc5b5220f5aca  No31NextReserve257.lean
+5149ed9cbe4d7fca70ea72dae89fc398cd2e1540bff4cfd04ad0c3447a347e7e  No31NextExclude271.lean
+c47ddc0ab59c0a2e95d0fba21b35d57a46b09b00c50569afd5add840841c79a8  No31NextFrontier.lean
+f2ce8d0dee40e24db4c5fc0b84ffee83c38303248baeba31429fee528254303d  No31NextInterval103257.lean
+d673d6f2a459b94e03e0323bbe454f6bdc5c837ae254f821598af3c45709e762  No31NextThree.lean

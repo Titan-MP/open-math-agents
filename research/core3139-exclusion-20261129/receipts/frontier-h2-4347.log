@@ -1,0 +1,22 @@
+core3139 height-two frontier receipt — 2026-11-29
+
+Environment
+- Lean 4.33.1
+- Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+- formal-conjectures 9097e2 (protocol-pinned tree)
+
+Independent replay
+- H2Wrap4347.lean compiled from source.
+- H2After4347.lean compiled from source.
+- Printed theorem axioms are restricted to propext, Classical.choice, Quot.sound.
+- Static scan found no sorry, admit, native_decide, or axiom declarations.
+
+Verified result
+- state_43_47 computes the exact registered prefix state for [7,11,13,43,47].
+- leaf_43_47 excludes that prefix.
+- height2_of_four reduces closure of the height-two row to the other four registered leaves.
+- This closes one leaf, not the whole height-two row.
+
+Source SHA256
+144a1b428d1c70b2de25323d51789434217b575659ff902481d128d7172d8d4a  H2Wrap4347.lean
+8be0eeb6b4a77032136875034dca95b38d0d6af9ecbb51a790e38a7bf78924fb  H2After4347.lean
