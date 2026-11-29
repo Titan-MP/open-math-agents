@@ -1,0 +1,9 @@
+# No-31 frontier receipt
+
+Date: 2026-11-29
+Lean: 4.33.1
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+Independent root replay: exit 0
+Permitted axioms only: propext, Classical.choice, Quot.sound
+
+7 audited entrypoints. Every model contains 7,11,13,17; after removal, its two least primes are one of (43,47), (43,67), (43,103), (47,67), (47,103). The five leaf exclusions remain open. Abandoned numeric drafts are excluded.
