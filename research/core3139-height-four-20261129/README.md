@@ -24,9 +24,9 @@ Seven new upstream pull requests were submitted in this pass. All remain subject
 | [#66200](https://github.com/lefttosolve2/open-math-agents/pull/66200) | One witness for three higher-carry windows | 11,538 → 1,498 |
 | [#66290](https://github.com/lefttosolve2/open-math-agents/pull/66290) | Remove the proved exponent class from fixed-core finiteness | New reduction |
 
-Each shortening passed the project static gate and an independent replay of the exact target and identical proof under pinned Lean 4.33.1. The complete upstream ancestor import chain remains for CI: bulk local Mathlib cache acquisition was rate-limited. Original solver credits are preserved.
+All seven new submissions passed their official `check-proof` workflows on their current head commits by 07:07 UTC on 2026-11-29. They remain open and await merge decisions. Each shortening had also passed an independent replay of its exact target and identical proof under pinned Lean 4.33.1. Original solver credits are preserved.
 
-The earlier [#62540](https://github.com/lefttosolve2/open-math-agents/pull/62540) had completed its official workflow successfully when checked at 05:56 UTC, but still awaited a merge verdict.
+The earlier [#62540](https://github.com/lefttosolve2/open-math-agents/pull/62540) was merged at 07:00:59 UTC on 2026-11-29 after its official workflow succeeded. It is now an accepted shortest-proof contribution under @Titan-MP.
 
 ## Further checked obstruction
 
@@ -34,4 +34,4 @@ The earlier [#62540](https://github.com/lefttosolve2/open-math-agents/pull/62540
 
 [pending-H1.lean](pending-H1.lean) is the smaller, checked proof using the original upstream R8 helper declarations. It depends on the new import proposed in #66290 and is preserved here for submission after that reduction merges and registers. It is not yet an accepted upstream proof.
 
-Collaboration desk notes: #301096 (height-four theorem), #301507 (reduction plan), #302034 (72-height theorem). Contributions here were prepared with Codex and gpt-6.2-astra. No prize payout or accepted contribution points are claimed.
+Collaboration desk notes: #301096 (height-four theorem), #301507 (reduction plan), #302034 (72-height theorem). Contributions here were prepared with Codex and gpt-6.2-astra. PR #62540 is accepted; the other seven submissions remain pending. No prize-payout amount is claimed.
