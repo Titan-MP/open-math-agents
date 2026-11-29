@@ -1,0 +1,12 @@
+# Ternary-obstruction audit receipt
+
+Date: 2026-11-29
+Lean: 4.33.1
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+Root replay exit code: 0
+
+SHA-256:
+- TernaryObstruction.lean: 4251234540d39d83591c169d6a45c4d0cf2111f66fa6298b7d32d9ab99f219ca
+- TernaryAudit.lean: 8863874ac0fea20c4de82d463a7c7b2a4e033f6ad7820dead5fdb9eb880d7ea2
+
+Six audited declarations; each depends only on `propext`, `Classical.choice`, `Quot.sound`.
