@@ -1,0 +1,10 @@
+Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Independent root replay: exit 0
+
+Source SHA-256:
+160824ec01409ea4d3389ae7153776a416bcc9f12a9d8a402de85c4e56b0be39  LowSeedModels.lean
+9002b2ec3e79a00dc4341e2b60e7a9e7c1796ad6a394c89b5487c7f64d104a07  LowSeedModelsAudit.lean
+
+Axiom audit:
+'Core3139LowSeed.Row.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139LowSeed.Row.exclude_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
