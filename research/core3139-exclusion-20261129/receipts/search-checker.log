@@ -1,0 +1,28 @@
+Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Independent root replay: exit 0
+
+Source SHA-256:
+fd97d754d404da4120d89cc3d453947db0e5cfe684e8c4381f764467c78c8d08  StockInvariant.lean
+86f57b54cfe4591ab3703732fcf7023f3efd9e24328534173cac674c58fe4033  PrefixBranch.lean
+2b4b8e0fd5aa9c8e34a86fafbaec4538f1e3e70341dcc3e5238d4689e4f7d9d8  SearchChecker.lean
+9838501c1ea3378e06c599d4c0f8c5c7985664332969777a17ab40ad8a215a73  SmallRows.lean
+6ccf4988d166b9be15dbae38fd848d230bc1e5caed763d80c746d4b05d36a834  SearchAudit.lean
+
+Command:
+ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1 lake env lean --root=<source-directory> SearchAudit.lean
+
+Axiom audit:
+'Core3139Candidates.copies_eq_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139Candidates.Splits.remaining_primes' depends on axioms: [propext, Quot.sound]
+'Core3139Candidates.Splits.next_primes' depends on axioms: [propext, Quot.sound]
+'Core3139Candidates.stockValue_append_one' depends on axioms: [propext]
+'Core3139Candidates.Splits.next_value' depends on axioms: [propext, Quot.sound]
+'Core3139Branch.unique_consumer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139Branch.required_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139Branch.exists_bounded_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139Branch.enumerated_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139Search.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139SmallRows.height4_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139SmallRows.height5_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139SmallRows.exclude_height4_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139SmallRows.exclude_height5_row' depends on axioms: [propext, Classical.choice, Quot.sound]
