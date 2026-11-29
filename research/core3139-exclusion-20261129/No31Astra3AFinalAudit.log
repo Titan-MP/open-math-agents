@@ -1,0 +1,2 @@
+'Core3139LeafNo31.Third103.impossible_43_67_103' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139LeafNo31.only_43_103_127' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+import No31Astra3AAfter
+#print axioms Core3139LeafNo31.Third103.impossible_43_67_103
+#print axioms Core3139LeafNo31.only_43_103_127

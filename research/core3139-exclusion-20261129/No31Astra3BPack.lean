@@ -1,0 +1,224 @@
+import No31Astra3BChecker
+import AstraSuffixPacking
+
+/-! Packing with an explicit cover of the near roots. The divisor labels for
+discarded candidates and the weights of the retained roots are kernel-checked. -/
+namespace Core3139LeafNo31.Astra3B.Pack
+open Core3139Prefix Core3139LowFrontier Core3139LowSeed Core3139SmallRows Core3139ExponentCover
+open Core3139Candidates Core3139Gap Core3139Branch Core3139Search Core3139PackingRow
+open Core3139Packing
+open Core3139AstraNo31
+
+def screen (p : ℕ) : Bool :=
+  let g := Nat.gcd p 2305567963945518424753102147331756070
+  decide (g=1 ∨ g=p)
+
+private theorem accept {p : ℕ} (pr : p.Prime) : screen p = true :=
+  decide_eq_true ((Nat.dvd_prime pr).mp (Nat.gcd_dvd_left ..))
+
+abbrev Start := ℕ × ℕ
+
+def marked (r : Rule) (keep : List Start) : List Candidate → List ℕ → Bool
+  | [], [] => true
+  | c::cs, d::ds =>
+    (if d=0 then decide ((c.q,c.allocation.divisor) ∈ keep ∨ allowed r c.q = false)
+     else decide (1<d ∧ d<c.q ∧ c.q%d=0)) && marked r keep cs ds
+  | _, _ => false
+
+private theorem marked_ok (r : Rule) (keep : List Start) (cs : List Candidate) (ds : List ℕ)
+    {c : Candidate} (pr : c.q.Prime) (free : allowed r c.q = true)
+    (mem : c∈cs) (cert : marked r keep cs ds = true) : (c.q,c.allocation.divisor)∈keep := by
+  induction cs generalizing ds with
+  | nil => simp at mem
+  | cons a cs ih =>
+    cases ds with
+    | nil => contradiction
+    | cons d ds =>
+      obtain ⟨head,tail⟩ := Bool.and_eq_true_iff.mp cert
+      rcases List.mem_cons.mp mem with rfl | hm
+      · by_cases z : d=0
+        · simpa [z,free] using head
+        · have ⟨hd,hp,rem⟩ : 1<d ∧ d<c.q ∧ c.q%d=0 := by simpa [z] using head
+          exact ((Nat.prime_def_lt'.mp pr).2 _ hd hp (Nat.dvd_of_mod_eq_zero rem)).elim
+      · exact ih ds hm tail
+
+def price (depth scale q : ℕ) : ℕ :=
+  roundedLoss scale (coefficientNum screen depth q) (12^depth*(q+1))
+
+private theorem price_bound (depth q : ℕ) {scale : ℕ} (hs : 0<scale) :
+    coefficient screen depth q / ((q:ℚ)+1) ≤ (price depth scale q:ℚ)/scale := by
+  have h := round_up_sound (coefficientNum screen depth q)
+    (12^depth*(q+1)) scale (by positivity) hs
+  change _ ≤ (price depth scale q:ℚ)/scale at h
+  rw [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_add, Nat.cast_one,
+    coefficientNum_eq] at h
+  exact (le_of_eq (by field_simp : coefficient screen depth q / ((q:ℚ)+1) =
+    12^depth * coefficient screen depth q / (12^depth*((q:ℚ)+1)))).trans h
+
+def items (rs : List Start) (depth scale : ℕ) : List Item :=
+  rs.map fun t => ⟨t.1,t.2,price depth scale t.1⟩
+
+def charge (stock : Stock) (s : State) (rs : List Start) (far depth scale fuel : ℕ) : ℕ :=
+  packed (items rs depth scale) s.stock fuel + roundedLoss scale (2*copies stock+4) (far+1)
+
+private theorem charge_sound {r : Rule} {R : Finset ℕ} {T : ℚ} {s : State}
+    (stock : Stock) (value : stockValue stock = s.stock) (primes : ∀ e∈stock, e.1.Prime)
+    (M : Model false blocked T s R) (ad : ∀ p∈R, allowed r p=true) (rs : List Start) (ds : List ℕ) (far depth scale fuel : ℕ)
+    (hs : 0<scale)
+    (cov : marked r rs (tightRows stock s.previous far (fun _ => true)) ds=true) :
+    1 - ∏ p ∈ R, ((p:ℚ)/(p+1)) ≤ (charge stock s rs far depth scale fuel:ℚ)/scale := by
+  classical
+  let roots := R.filter fun q => ∀ r∈R, ¬r∣q+1
+  let near := roots.filter fun q => q≤far
+  let distant := roots.filter fun q => ¬q≤far
+  let w := fun q : ℕ => coefficient screen depth q / ((q:ℚ)+1)
+  have hp : ∀ p∈R,p.Prime ∧ p≠2 := fun p h => ⟨(M.members p h).1,(M.members p h).2.1⟩
+  have top : 1 - ∏ p ∈ R, ((p:ℚ)/(p+1)) ≤ ∑ q ∈ roots, w q :=
+    root_loss R screen depth hp (unique_consumer M) (fun p h => accept (hp p h).1)
+  have ns : near ⊆ R := (Finset.filter_subset ..).trans (Finset.filter_subset ..)
+  have root_near : ∀ q∈near, ∀ r∈R, ¬r∣q+1 := fun _ h =>
+    (Finset.mem_filter.mp (Finset.mem_filter.mp h).1).2
+  have cap := Core19181Capacity.root_family_dvd M.capacity (fun p h => (hp p h).1) ns root_near
+  let xs := items rs depth scale
+  have pack : ∑ q ∈ near, price depth scale q ≤ packed xs s.stock fuel := by
+    apply packed_sound _ _ _ _ _ cap
+    intro q h
+    have hR := ns h
+    obtain ⟨a,mem,hd,_⟩ := tightRows_root_cover (fun _ => true) primes (value.symm ▸ M.capacity) hp
+      hR (root_near q h) (M.members q hR).2.2.2.2.2 (Finset.mem_filter.mp h).2 rfl
+    have inList := marked_ok r _ _ _ (hp q hR).1 (ad q hR) mem cov
+    exact ⟨_,List.mem_map.mpr ⟨_,inList,rfl⟩,rfl,hd,rfl⟩
+  have hn : ∑ q ∈ near, w q ≤ (packed xs s.stock fuel:ℚ)/scale := by
+    calc
+      _ ≤ ∑ q ∈ near, (price depth scale q:ℚ)/scale :=
+        Finset.sum_le_sum fun q _ => price_bound depth q hs
+      _ = ((∑ q ∈ near, price depth scale q : ℕ):ℚ)/scale := by simp [Finset.sum_div]
+      _ ≤ _ := div_le_div_of_nonneg_right (by exact_mod_cast pack) (by positivity)
+  have rd : distant ⊆ R := (Finset.filter_subset ..).trans (Finset.filter_subset ..)
+  have hf : ∑ q ∈ distant, w q ≤ (roundedLoss scale (2*copies stock+4) (far+1):ℚ)/scale := by
+    calc
+      _ ≤ ∑ q ∈ distant, 2/((q:ℚ)+1) := by
+        exact Finset.sum_le_sum fun q _ => div_le_div_of_nonneg_right
+          (coefficient_le_two ..) (by positivity)
+      _ ≤ ((2*s.stock.primeFactorsList.length+4:ℕ):ℚ)/((far+1:ℕ):ℚ) :=
+        coarse_mass M.stock_pos.ne' (Nat.succ_pos _) M.capacity hp rd
+          (fun q h => (Finset.mem_filter.mp (Finset.mem_filter.mp h).1).2)
+          (fun q h => by have := (Finset.mem_filter.mp h).2; omega)
+      _ ≤ _ := by
+        rw [←value,←copies_eq_factors primes]
+        exact round_up_sound (2*copies stock+4) (far+1) scale (Nat.succ_pos _) hs
+  apply top.trans
+  rw [←Finset.sum_filter_add_sum_filter_not roots (fun q => q≤far) w]
+  simpa [near,distant,charge,Nat.cast_sum,add_div,xs] using add_le_add hn hf
+
+structure Bound where
+  rs : List Start
+  ds : List ℕ
+  far : ℕ
+  depth : ℕ
+  scale : ℕ
+  fuel : ℕ
+
+def check (r : Rule) (x : Point) (b : Bound) : Bool :=
+  decide (stockValue x.stock=x.state.stock ∧ 0<b.scale) &&
+  marked r b.rs (tightRows x.stock (massFloor x.state) b.far (fun _ => true)) b.ds &&
+  decide (charge x.stock x.state b.rs b.far b.depth b.scale b.fuel *
+    (lower*x.state.den) <
+    (lower*x.state.den-denom*x.state.num)*b.scale)
+
+theorem reject (r : Rule) (x : Point) (b : Bound) (ok : check r x b = true) : Valid r x := by
+  intro primes T R lo hi M ad
+  obtain ⟨one,num⟩ := Bool.and_eq_true_iff.mp ok
+  obtain ⟨v,cert⟩ := Bool.and_eq_true_iff.mp one
+  obtain ⟨v,sc⟩ := of_decide_eq_true v
+  have h := of_decide_eq_true num
+  have pos : 0 < lower*x.state.den-denom*x.state.num := by
+    by_contra! hz
+    simp [Nat.eq_zero_of_le_zero hz] at h
+  have need := required_loss M (by decide : 0<lower) (Nat.two_pow_pos _)
+    (Nat.sub_pos_iff_lt.mp pos) lo
+  have rb := raised_model M hi
+  have bound := charge_sound (s:={x.state with previous := massFloor x.state}) x.stock v primes rb ad b.rs b.ds b.far b.depth b.scale b.fuel sc cert
+  have opposite := (div_le_div_iff₀ (by exact_mod_cast Nat.mul_pos (by decide : 0<lower) M.den_pos)
+    (by exact_mod_cast sc)).mp (need.trans bound)
+  exact (not_le_of_gt h) (by exact_mod_cast opposite)
+
+private theorem known_member {r : Rule} {es : List Edge} (ok : known r es) {e : Edge}
+    (hm : e∈es) : Valid r e.child := by
+  induction es with
+  | nil => simp at hm
+  | cons a as ih =>
+    rcases List.mem_cons.mp hm with rfl | hm
+    · exact ok.1
+    · exact ih ok.2 hm
+
+private theorem edge_state {x : Point} {e : Edge} (yes : edgeOK x e = true) :
+    e.child.state = take x.state e.q := by
+  obtain ⟨pair,_⟩ := Bool.and_eq_true_iff.mp yes
+  obtain ⟨form,state⟩ := Bool.and_eq_true_iff.mp pair
+  obtain ⟨form,odd⟩ := of_decide_eq_true form
+  obtain ⟨p,v,n,d,t⟩ := of_decide_eq_true state
+  rw [Core3139HeightTwoLeaves.take_by_shift _ e.q e.b e.d form odd]
+  generalize es : e.child.state = z at p v n d t ⊢
+  cases z
+  simp only [State.mk.injEq]
+  exact ⟨p,v,n,d,t⟩
+
+private theorem edge_primes {x : Point} {e : Edge} (yes : edgeOK x e = true)
+    (old : ∀ a∈x.stock,a.1.Prime) (prime : e.q.Prime) : ∀ a∈e.child.stock,a.1.Prime := by
+  intro a ha
+  have entry := List.all_eq_true.mp (Bool.and_eq_true_iff.mp yes).2 a ha
+  rcases of_decide_eq_true entry with eq | oldmem
+  · exact eq ▸ prime
+  · obtain ⟨a',hm,eq⟩ := List.mem_map.mp oldmem
+    exact eq ▸ old a' hm
+
+def cutCheck (r : Rule) (x : Point) (k : ℕ) (es : List Edge) (ws : List ℕ) : Bool :=
+  decide (stockValue x.stock = x.state.stock ∧
+    (denom)*x.state.num < (lower)*x.state.den) &&
+  marked r (es.map (fun e => (e.q,e.d)))
+    ((tightRows x.stock (massFloor x.state)
+      (budget x.stock {x.state with previous := massFloor x.state}
+        (lower) (denom)) (fun _ => true)).filter (fun c => c.q≤k)) ws &&
+  es.all (edgeOK x)
+
+def beyond (x : Point) (k : ℕ) : Point := ⟨{x.state with previous := k},x.stock⟩
+
+theorem cut (r : Rule) (x : Point) (k : ℕ) (es : List Edge) (ws : List ℕ)
+    (yes : cutCheck r x k es ws=true) (large : Valid r (beyond x k)) (small : known r es) : Valid r x := by
+  intro primes T R lo hi M ad
+  obtain ⟨baseCert,edge⟩ := Bool.and_eq_true_iff.mp yes
+  obtain ⟨numeric,wits⟩ := Bool.and_eq_true_iff.mp baseCert
+  obtain ⟨val,deficit⟩ := of_decide_eq_true numeric
+  by_cases later : ∀ r∈R, k<r
+  · exact large primes lo hi {M with members := fun r hr =>
+      ⟨(M.members r hr).1,(M.members r hr).2.1,(M.members r hr).2.2.1,
+       (M.members r hr).2.2.2.1,(M.members r hr).2.2.2.2.1,later r hr⟩} ad
+  push Not at later
+  obtain ⟨z,hz,le⟩ := later
+  let s' := {x.state with previous := massFloor x.state}
+  have M' : Model false blocked T s' R := raised_model M hi
+  obtain ⟨q,hq,a,mem,_,_,_,model⟩ := enumerated_child M' (by decide : 0 < lower)
+    (Nat.two_pow_pos _) deficit lo x.stock val primes (fun _ => true) (by intros; rfl)
+  have eqB : budget x.stock s' (lower) (denom) =
+      ceiling s' (lower) (denom) := by
+    simp only [budget,ceiling,copies_eq_factors primes,show stockValue x.stock=s'.stock from val]
+  rw [←eqB] at mem
+  have qle : q ≤ k := by
+    by_cases eq : z=q
+    · simpa [eq] using le
+    · exact le_trans (Nat.le_of_lt ((model.members z (Finset.mem_erase.mpr ⟨eq,hz⟩)).2.2.2.2.2)) le
+  let c : Candidate := ⟨q,(q+1).factorization 2,a⟩
+  have m := marked_ok r _ _ _ (c:=c) (M.members q hq).1 (ad q hq)
+    (List.mem_filter.mpr ⟨mem,by simpa [c] using qle⟩) wits
+  obtain ⟨e,he,eq⟩ := List.mem_map.mp m
+  have eqQ : e.q=q := congrArg Prod.fst eq
+  have ok := List.all_eq_true.mp edge e he
+  have ms : Model false blocked T e.child.state (R.erase q) := by
+    rw [edge_state ok,eqQ]
+    exact model
+  exact known_member small he (edge_primes ok primes (eqQ ▸ (M.members q hq).1)) lo hi ms (fun p hp => ad p (Finset.mem_of_mem_erase hp))
+
+#print axioms cut
+#print axioms reject
+end Core3139LeafNo31.Astra3B.Pack

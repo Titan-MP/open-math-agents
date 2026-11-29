@@ -1,0 +1,15 @@
+frozen No31Astra3BThreeSources.sha256 11
+ee,Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq] at mem
+  rcases mem with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> first | decide |
+    exact (impossible_257_271 large hp E sub (member43103127 mq)
+      (member43103127 (Finset.mem_of_mem_erase mx)) N).elim
+
+#print axioms two_extensions
+#print axioms impossible_257_271
+end Core3139LeafNo31.Astra3B
+ No31Astra3BTwo.lean:12:16: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+'Core3139LeafNo31.Astra3B.two_extensions' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Core3139LeafNo31.Astra3B.impossible_257_271' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+

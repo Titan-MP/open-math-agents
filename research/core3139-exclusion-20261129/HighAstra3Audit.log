@@ -1,0 +1,6 @@
+'Core3139HighClosure.Next.Refined.exclude4861' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Next.F43.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Next.T43.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Next.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Next.exact_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139HighClosure.Next.remaining_rows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

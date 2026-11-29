@@ -1,0 +1,30 @@
+core3139 third frontier checkpoint — 2026-11-29
+
+Environment
+- Lean 4.33.1
+- Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+- formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+
+Independent integration replay
+- H2Astra3Audit3.lean compiled from its frozen 125-source manifest.
+- OddAstra3Frontier9.lean compiled from its frozen nine-source manifest.
+- H3Astra3Thirteen.lean compiled from its frozen five-source manifest.
+- No31Astra3AAfter.lean and No31Astra3BOnly.lean compiled from their frozen manifests.
+- HighAstra3Frontier.lean compiled from its frozen 32-source manifest.
+- No31Astra3Closed.lean and ExponentCoverFiveRows.lean compiled from source.
+- All six manifests passed SHA-256 verification. The 262 accepted Lean sources passed the forbidden-token scan.
+- Fifty-eight distinct new public/helper declarations have explicit standard-axiom audits. They use only propext, Classical.choice, Quot.sound; pure cardinality declarations use a subset.
+
+Verified results
+- Height two: all four nine-prime children are excluded (5,174 certificate nodes). The row is exactly equivalent to three leaves: [7,11,13,31,q] for q in {61,103,127}.
+- Odd with 31: five more sixth-prime prefixes are excluded (1,545 certificate nodes); exactly nine remain.
+- Height three: the full [7,13,47,61,191] group and one additional child are excluded; exactly thirteen prefixes remain.
+- Without 31: both final support triples are impossible. This removes the entire no-31 case from the genuine large-exponent proof.
+- High rows: the two numerical rows are exactly equivalent to thirteen ordered residual prefixes (four without 61, nine with 61).
+- ExponentCoverFiveRows.lean proves the literal R8.H2 finiteness target from five numerical interval rows instead of six. The no-31 field is no longer an assumption.
+
+Boundaries
+- Five numerical row obligations remain: the three low rows and two high rows.
+- No whole remaining numerical row is yet closed.
+- The eight-row computer calculation is still separate from this Lean checkpoint.
+- No full Erdős 1052 or prize claim is made.
