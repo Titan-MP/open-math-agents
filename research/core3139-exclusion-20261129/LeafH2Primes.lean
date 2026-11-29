@@ -1,0 +1,42 @@
+import LeafH2Witness
+namespace Core3139HeightTwoLeaves
+theorem prime_13 : Nat.Prime 13 := by norm_num1
+theorem prime_43 : Nat.Prime 43 := by norm_num1
+theorem prime_47 : Nat.Prime 47 := by norm_num1
+theorem prime_139 : Nat.Prime 139 := by norm_num1
+theorem prime_277 : Nat.Prime 277 := by norm_num1
+theorem prime_751 : Nat.Prime 751 := by norm_num1
+theorem prime_1117 : Nat.Prime 1117 := by norm_num1
+theorem prime_1663 : Nat.Prime 1663 := by norm_num1
+theorem prime_3613 : Nat.Prime 3613 := by norm_num1
+theorem prime_4447 : Nat.Prime 4447 := by norm_num1
+theorem prime_5503 : Nat.Prime 5503 := by norm_num1
+theorem prime_6007 : Nat.Prime 6007 := by norm_num1
+theorem prime_8191 : Nat.Prime 8191 := by norm_num1
+theorem prime_8863 : Nat.Prime 8863 := by norm_num1
+theorem prime_8893 : Nat.Prime 8893 := by norm_num1
+theorem prime_11953 : Nat.Prime 11953 := by norm_num1
+theorem prime_16381 : Nat.Prime 16381 := by norm_num1
+theorem prime_17791 : Nat.Prime 17791 := by norm_num1
+theorem prime_28807 : Nat.Prime 28807 := by norm_num1
+theorem prime_39103 : Nat.Prime 39103 := by norm_num1
+theorem prime_71143 : Nat.Prime 71143 := by norm_num1
+theorem prime_71167 : Nat.Prime 71167 := by norm_num1
+theorem prime_95287 : Nat.Prime 95287 := by norm_num1
+theorem prime_104527 : Nat.Prime 104527 := by norm_num1
+theorem prime_131071 : Nat.Prime 131071 := by norm_num1
+theorem prime_142327 : Nat.Prime 142327 := by norm_num1
+theorem prime_190573 : Nat.Prime 190573 := by norm_num1
+theorem prime_262111 : Nat.Prime 262111 := by norm_num1
+theorem prime_312643 : Nat.Prime 312643 := by norm_num1
+theorem prime_524221 : Nat.Prime 524221 := by norm_num1
+theorem prime_524287 : Nat.Prime 524287 := by norm_num1
+theorem prime_770047 : Nat.Prime 770047 := by norm_num1
+theorem prime_1048447 : Nat.Prime 1048447 := by norm_num1
+theorem prime_1048573 : Nat.Prime 1048573 := by norm_num1
+theorem prime_2247163 : Nat.Prime 2247163 := by norm_num1
+theorem prime_2277343 : Nat.Prime 2277343 := by norm_num1
+theorem prime_2501143 : Nat.Prime 2501143 := by norm_num1
+theorem prime_3405823 : Nat.Prime 3405823 := by norm_num1
+theorem prime_4194271 : Nat.Prime 4194271 := by norm_num1
+end Core3139HeightTwoLeaves

@@ -1,0 +1,11 @@
+Lean 4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Independent replay of LeafNo31Audit.lean: exit 0
+
+Core3139LeafNo31.saturated_height_of_shift: [propext, Classical.choice, Quot.sound]
+Core3139LeafNo31.no_donor_class_of_67: [propext, Classical.choice, Quot.sound]
+Core3139LeafNo31.no_67_of_47: [propext, Classical.choice, Quot.sound]
+Core3139LeafNo31.height_leaf_of_47: [propext, Classical.choice, Quot.sound]
+Core3139LeafNo31.compulsory_donor: [propext, Classical.choice, Quot.sound]
+Core3139LeafNo31.no31_alternatives: [propext, Classical.choice, Quot.sound]
+Core3139LeafNo31.next_43_67: [propext, Classical.choice, Quot.sound]
+Core3139LeafNo31.next_43_103: [propext, Classical.choice, Quot.sound]

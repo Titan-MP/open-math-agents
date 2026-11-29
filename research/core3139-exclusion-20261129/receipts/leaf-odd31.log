@@ -1,0 +1,13 @@
+Lean 4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Independent replay: exit 0
+
+Core3139LeafOdd.six: [propext, Classical.choice, Quot.sound]
+Core3139LeafOdd.excluded47_61: [propext, Classical.choice, Quot.sound]
+Core3139PackingRow.packed_odd: [propext, Classical.choice, Quot.sound]
+Core3139PackingRow.unpacked_odd: [propext, Classical.choice, Quot.sound]
+Core3139PackingRow.excludes_odd_61_103: [propext, Classical.choice, Quot.sound]
+Core3139PackingRow.odd31_of_seven: [propext, Classical.choice, Quot.sound]
+
+The six per-pair next-prime theorems were separately compiled and audited by their
+source modules.  Together the files exclude the [7,11,13,47,61] and
+[7,11,13,61,103] leaves and leave 19 explicit depth-six prefixes.

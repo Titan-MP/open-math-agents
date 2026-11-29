@@ -1,0 +1,17 @@
+Lean 4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Independent replay of LeafH3ComponentAudit.lean: exit 0
+
+Core3139LeafH3.next0_forced: [propext, Classical.choice, Quot.sound]
+Core3139LeafH3.next1_forced: [propext, Classical.choice, Quot.sound]
+Core3139LeafH3.next2_forced: [propext, Classical.choice, Quot.sound]
+Core3139LeafH3.next3_forced: [propext, Classical.choice, Quot.sound]
+Core3139LeafH3.next4_forced: [propext, Classical.choice, Quot.sound]
+Core3139LeafH3.next5_forced: [propext, Classical.choice, Quot.sound]
+Core3139LeafH3.next6_forced: [propext, Classical.choice, Quot.sound]
+Core3139LeafH3.next7_forced: [propext, Classical.choice, Quot.sound]
+Core3139LeafH3.cut6_0: [propext, Classical.choice, Quot.sound]
+Core3139LeafH3.cut4_281: [propext, Classical.choice, Quot.sound]
+
+The eight component covers leave 28 depth-six prefixes.  The two cuts exclude
+[7,13,61,71,127] and [7,13,47,103,127,281].  An earlier aggregate audit exited
+137 and is intentionally excluded; this smaller component-only audit is the retained proof.

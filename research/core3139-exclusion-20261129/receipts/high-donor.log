@@ -1,0 +1,13 @@
+Lean 4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Independent replay of HighDonorAudit.lean: exit 0
+
+Core3139HighDonor.verdict_sound: [propext, Classical.choice, Quot.sound]
+Core3139HighDonor.table_excludes: [propext, Classical.choice, Quot.sound]
+Core3139HighDonor.terminal_index: [propext, Classical.choice, Quot.sound]
+Core3139HighDonor.joint_index: [propext, Classical.choice, Quot.sound]
+Core3139HighDonor.square_index: [propext, Classical.choice, Quot.sound]
+Core3139HighDonor.member_bounds: [propext, Classical.choice, Quot.sound]
+Core3139HighDonor.donor_alternatives: [propext, Classical.choice, Quot.sound]
+
+Bounds: every eligible terminal >= 471041; a terminal donating 139 >= 15239681;
+a prime donating 139^2 >= 618271.  Neither high row is excluded.

@@ -1,0 +1,4 @@
+import LeafH2W47Batch07
+#print axioms Core3139HeightTwoLeaves.sub_43_47
+#print axioms Core3139HeightTwoLeaves.take_by_shift
+#print axioms Core3139HeightTwoLeaves.witness_split
