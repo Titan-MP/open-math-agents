@@ -1,0 +1,8 @@
+Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Source SHA-256: 34363550fc4521b5248b5aab2f617a48059334af3c01a06375169b78c90ff7a2
+Original compiler exit: 0
+Independent root replay exit: 0
+Root rebuilt FormalBridgesAppendix.olean from the published source, built Enumerator.olean, then imported Enumerator for these axiom checks.
+
+'Core3139Gap.exponentScan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core3139Gap.tightRows_root_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
