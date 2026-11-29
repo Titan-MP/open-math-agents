@@ -31,7 +31,11 @@ lake env lean FormalBridges.lean
 
 [StockInvariant.lean](StockInvariant.lean), [PrefixBranch.lean](PrefixBranch.lean), [SearchChecker.lean](SearchChecker.lean) and [SmallRows.lean](SmallRows.lean) connect the exact candidate list to a fuel-bounded recursive checker. They prove stock preservation, one-step branch soundness at the integer cutoff, soundness of the recursive Boolean search, and kernel-evaluate two complete numerical rows (height 4 at depth 3 and height 5 at depth 5). Fourteen new declarations passed an independent root replay with standard axioms only; see [the audit](receipts/search-checker.log).
 
-[SeedRows.lean](SeedRows.lean) derives those two concrete initial models directly from the residual R8 Euler balance, proves the target lies inside each checked interval, forces and cancels the 65537 and 641 prime blocks, and connects the kernel evaluations to the actual exponent cases `41 ≤ a ∧ a % 32 = 16` and `71 ≤ a ∧ a % 64 = 32`. Its six audited outputs passed a second independent replay; see [the receipt](receipts/seed-rows.log). The published fixed-core modules now have **51 audited entrypoints**. These exponent classes had earlier proofs; the new result validates the recursive checker end to end against two actual rows.
+[SeedRows.lean](SeedRows.lean) derives those two concrete initial models directly from the residual R8 Euler balance, proves the target lies inside each checked interval, forces and cancels the 65537 and 641 prime blocks, and connects the kernel evaluations to the actual exponent cases `41 ≤ a ∧ a % 32 = 16` and `71 ≤ a ∧ a % 64 = 32`. Its six audited outputs passed a second independent replay; see [the receipt](receipts/seed-rows.log). These exponent classes had earlier proofs; the new result validates the recursive checker end to end against two actual rows.
+
+[LowSeedModels.lean](LowSeedModels.lean) derives the exact residual models for the odd-with-31, height-2 and height-3-with-31 rows and packages the implication from any checked search. Its two public entrypoints passed an independent replay; see [the receipt](receipts/low-seed-models.log).
+
+[ExponentCover.lean](ExponentCover.lean) and [ExponentCoverRows.lean](ExponentCoverRows.lean) now supply the missing registered-target glue: they derive the residual balance from the literal original R8 test, rule out heights 1, 6 and 7, cover every exponent class, and prove `finite_original_R8 (done : RemainingRows)`, where `RemainingRows` is exactly the six numerical interval exclusions still missing. Five audited entrypoints passed an independent replay; see [the receipt](receipts/exponent-cover.log). The published fixed-core modules now have **58 audited entrypoints**.
 
 Compile dependencies first, with this directory on `LEAN_PATH`:
 
@@ -43,7 +47,10 @@ lake env lean -o StockInvariant.olean StockInvariant.lean
 lake env lean -o PrefixBranch.olean PrefixBranch.lean
 lake env lean -o SearchChecker.olean SearchChecker.lean
 lake env lean -o SmallRows.olean SmallRows.lean
-lake env lean SeedRows.lean
+lake env lean -o SeedRows.olean SeedRows.lean
+lake env lean -o LowSeedModels.olean LowSeedModels.lean
+lake env lean -o ExponentCover.olean ExponentCover.lean
+lake env lean ExponentCoverRows.lean
 ```
 
-The outstanding full-proof work is kernel evaluation and R8-balance instantiation of the remaining six numerical rows, followed by the final registered-target glue and exponent-case argument. [The measured kernel feasibility report](kernel-feasibility.md) includes a checked proper-factor alternative to repeated Fermat screens; it does not claim a complete certificate fits the project's limits.
+The outstanding full-proof work is now concentrated in the six fields of `RemainingRows`: three low-seed interval exclusions, the without-31 row and the two high terminal rows. Once those executable certificates are kernel-checked, `finite_original_R8` gives the exact registered R8.H2 statement. This conditional bridge is not itself a solution until all six fields are supplied. [The measured kernel feasibility report](kernel-feasibility.md) includes a checked proper-factor alternative to repeated Fermat screens; it does not claim a complete certificate fits the project's limits.
