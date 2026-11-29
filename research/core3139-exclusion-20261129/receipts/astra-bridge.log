@@ -1,0 +1,11 @@
+# 139-demand bridge receipt
+
+Date: 2026-11-29
+Lean: 4.33.1
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+Independent root replay: exit 0
+Permitted axioms only: propext, Classical.choice, Quot.sound
+
+10 audited entrypoints plus exact target type-check. The registered target reduces to six narrower rows, each with 19321 dividing the residual successor product; this forces q in the residual support with q >= 1667 and 139 dividing q+1. The six row exclusions remain open.
+
+Audit log SHA-256: 5e0afa6a85ffc32da4fdbbf3c134559c11056350465e555960fc40d15559ece7
