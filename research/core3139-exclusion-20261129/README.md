@@ -29,7 +29,9 @@ lake env lean FormalBridges.lean
 
 [Enumerator.lean](Enumerator.lean) verifies the exact quotient/bit-length exponent interval used by the search and proves complete root coverage with the true factorization, donor debit and remaining stock. Both entrypoints passed an independent root-session replay and standard-axiom audit; see [the receipt](receipts/enumerator.log). The three published modules now have **31 audited entrypoints**.
 
-[StockInvariant.lean](StockInvariant.lean), [PrefixBranch.lean](PrefixBranch.lean), [SearchChecker.lean](SearchChecker.lean) and [SmallRows.lean](SmallRows.lean) connect the exact candidate list to a fuel-bounded recursive checker. They prove stock preservation, one-step branch soundness at the integer cutoff, soundness of the recursive Boolean search, and kernel-evaluate two complete numerical rows (height 4 at depth 3 and height 5 at depth 5). Fourteen new declarations passed an independent root replay with standard axioms only; see [the audit](receipts/search-checker.log). The published fixed-core modules now have **45 audited entrypoints**. These two numerical checks certify their stated `Model` initializations; deriving those models from the upstream R8 statement remains separate.
+[StockInvariant.lean](StockInvariant.lean), [PrefixBranch.lean](PrefixBranch.lean), [SearchChecker.lean](SearchChecker.lean) and [SmallRows.lean](SmallRows.lean) connect the exact candidate list to a fuel-bounded recursive checker. They prove stock preservation, one-step branch soundness at the integer cutoff, soundness of the recursive Boolean search, and kernel-evaluate two complete numerical rows (height 4 at depth 3 and height 5 at depth 5). Fourteen new declarations passed an independent root replay with standard axioms only; see [the audit](receipts/search-checker.log).
+
+[SeedRows.lean](SeedRows.lean) derives those two concrete initial models directly from the residual R8 Euler balance, proves the target lies inside each checked interval, forces and cancels the 65537 and 641 prime blocks, and connects the kernel evaluations to the actual exponent cases `41 ≤ a ∧ a % 32 = 16` and `71 ≤ a ∧ a % 64 = 32`. Its six audited outputs passed a second independent replay; see [the receipt](receipts/seed-rows.log). The published fixed-core modules now have **51 audited entrypoints**. These exponent classes had earlier proofs; the new result validates the recursive checker end to end against two actual rows.
 
 Compile dependencies first, with this directory on `LEAN_PATH`:
 
@@ -40,7 +42,8 @@ lake env lean -o Enumerator.olean Enumerator.lean
 lake env lean -o StockInvariant.olean StockInvariant.lean
 lake env lean -o PrefixBranch.olean PrefixBranch.lean
 lake env lean -o SearchChecker.olean SearchChecker.lean
-lake env lean SmallRows.lean
+lake env lean -o SmallRows.olean SmallRows.lean
+lake env lean SeedRows.lean
 ```
 
-The outstanding full-proof work is kernel evaluation of the remaining six numerical rows, derivation of all eight concrete initial `Model` states from the upstream R8 balance, and the final exponent-case argument. [The measured kernel feasibility report](kernel-feasibility.md) includes a checked proper-factor alternative to repeated Fermat screens; it does not claim a complete certificate fits the project's limits.
+The outstanding full-proof work is kernel evaluation and R8-balance instantiation of the remaining six numerical rows, followed by the final registered-target glue and exponent-case argument. [The measured kernel feasibility report](kernel-feasibility.md) includes a checked proper-factor alternative to repeated Fermat screens; it does not claim a complete certificate fits the project's limits.
