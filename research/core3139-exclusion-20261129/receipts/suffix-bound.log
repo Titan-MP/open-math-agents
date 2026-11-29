@@ -1,0 +1,12 @@
+# Suffix-bound audit receipt
+
+Date: 2026-11-29
+Lean: 4.33.1
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+Root replay exit code: 0
+
+SHA-256:
+- SuffixBound.lean: 1e62465d6263269f57dd81e962a64d08f50d44857d8a6d90850c53d6ba334014
+- SuffixBoundAudit.lean: 69382c12d52c2a791a6832cc7d31feaf82b1ad3e84227c611bc76845d7dd6d68
+
+Four audited declarations, including a direct kernel comparison: the suffix callback closes the missing-7 search at depth 5 while the same depth without it returns false. All depend only on `propext`, `Classical.choice`, `Quot.sound`.
